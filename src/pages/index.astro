@@ -3,213 +3,139 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Egi Patabuga">
-	<!-- PAGE 1 -->
-	<nav>
-		<input type="checkbox" id="check" />
-		<label for="check" class="checkbtn">
-			<i class="fas fa-bars"></i>
-		</label>
-		
-		<label class="logo">EP</label>
-		<ul>
-			<li><a href="#about">About</a></li>
-			<li><a href="#project">Project</a></li>
-			<li><a href="https://egipatabuga.medium.com">Blog</a></li>
-			<li><a href="#contact">Contact</a></li>
-			<li><a href="https://drive.google.com/file/d/1PKuRE1XuZaRBgvK6y4VkZZn3MK1nkuZe/view?usp=sharing" target="_blank" class="cvbtn">CV (PDF)</a></li>
+	<!-- NAV -->
+	<nav class="fixed top-0 left-0 w-full h-[60px] bg-white z-[1000] flex justify-between items-center px-0 shadow-sm">
+		<input type="checkbox" id="check" class="hidden peer" />
+		<label for="check" class="hidden max-[800px]:block text-[25px] text-[#585757] cursor-pointer float-right mr-5 leading-[65px] order-2"><i class="fas fa-bars"></i></label>
+		<label class="text-[#DAD5D5] font-display text-[30px] leading-[60px] px-5 py-[15px] bg-secondary tracking-normal order-1">EP</label>
+		<ul class="flex float-right mr-5 max-[800px]:fixed max-[800px]:w-full max-[800px]:h-screen max-[800px]:bg-[#E8E6E6] max-[800px]:top-[60px] max-[800px]:left-[-100%] max-[800px]:text-center max-[800px]:transition-all max-[800px]:duration-500 peer-checked:left-0 order-3">
+			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="#about" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">About</a></li>
+			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="#project" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Project</a></li>
+			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="https://egipatabuga.medium.com" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Blog</a></li>
+			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="#contact" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Contact</a></li>
+			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="https://drive.google.com/file/d/1PKuRE1XuZaRBgvK6y4VkZZn3MK1nkuZe/view?usp=sharing" target="_blank" class="bg-primary text-white text-[15px] px-[7px] py-1 rounded-[3px] uppercase hover:bg-[#565656]">CV (PDF)</a></li>
 		</ul>	
 	</nav>
 
-	<div class="page1">
-		<div class="page11">
-			<div class="page111">
-				<div class="welcome1">	
-					<p>EGI PATABUGA</p>
-				</div>
-				<div class="welcome2">
-					<p>Student | Front-End Developer</p>
-				</div>
+	<!-- PAGE 1: Hero -->
+	<section class="page1 bg-parallax w-full h-[700px] mt-[-5px]">
+		<div class="flex justify-center h-full pt-[170px]">
+			<div class="w-full max-w-[670px] text-center">
+				<h1 class="text-secondary text-[70px] max-[600px]:text-[40px] tracking-[13px] font-display border-b-2 border-secondary inline-block w-full">EGI PATABUGA</h1>
+				<p class="text-[30px] max-[600px]:text-[20px] text-secondary pb-5 tracking-[7px] mt-2 font-body">Student | Front-End Developer</p>
 			</div>
 		</div>
-		<div class="jarak1">
-			<span class="jarak1" id="about"></span>
-		</div>
-	</div>
-		
-	<div class="page2">
-		<div class="marginutama">	
-			<div class="paddingutama">
-				<div class="page21">
-					<p class="about1">About</p>
-					<p class="about2">"Virgiawan Sagarmata Patabuga, a guy born 20 years ago is usually called Egi. since childhood, Egi has shown interest in the world of Information Technology, starting from the introduction of his father's laptop to him, he began to show interest in the IT world. from that interest to making the IT world his way of life. now Egi has chosen to take a bachelor program in the department of informatics engineering at University of Muhammadiyah Malang as a form of passion that he has built for a long time. Egi is very interested in self development in the occupied field, Currently Egi is trying to get an internship and study opportunity at one of the Big Startup"</p>
-				</div>
-				<div class="page22">	
-					<div class="gambarpage2">
-						<img src="/images/egi1.jpg" width="325" class="gambarpage22" />
-					</div>
+	</section>
 
-					<div class="namapage2">
-						<p>Virgiawan Sagarmata <span class="patabuga"> Patabuga </span></p>
-					</div>
-				</div>
-				<div class="page25">
-					<div class="cp2">
-						<p>Future Ventures</p>
-					</div>
-					<div class="cp22">
-						<p>Teach My Self in 2020</p>
-					</div>
-					<div class="sp2">
-						<ul>
-							<li>Object-Oriented Programming (OOP)</li>
-							<li>Android Developer</li>
-							<li>Blockchain</li>
-							<li>Cyber Security</li>
-							<li>Full-Stack Web Developer</li>
-						</ul>
-					</div>
-				</div>
-				<div class="page24">
-					<div class="cp2">
-						<p>Skill's</p>
-					</div>
-					<div class="cp3">
-						<div class="cb">
-							<div class="cb1"><p>Kotlin</p></div>
-							<div class="cb2"><div class="cb32"><p class="pp2">75%</p></div></div>
-						</div>
-						<div class="cb">
-							<div class="cb1"><p>CSS 3</p></div>
-							<div class="cb2"><div class="cb33"><p class="pp2">50%</p></div></div>
-						</div>
-						<div class="cb">
-							<div class="cb1"><p>HTML 5</p></div>
-							<div class="cb2"><div class="cb34"><p class="pp2">70%</p></div></div>
-						</div>
-						<div class="cb">
-							<div class="cb1"><p>Adobe Photoshop & Premier Pro</p></div>
-							<div class="cb2"><div class="cb31"><p class="pp2">55%</p></div></div>
-						</div>
-					</div>
-				</div>
-				<div class="clear1"></div>
-			</div>	
-		</div>
-		<div class="jarak2">
-			<span id="project"></span>
-		</div>
-	</div>
-
-	<div class="page3">		
-		<div class="marginutama">	
-			<div class="paddingutama">
-				<div class="project">
-					<p>My Project</p>
-				</div>
-				<div class="project2">
-					<p>I am not the best in school or academics, but I have a high curiosity for the interests that I like. I like the development of websites and applications, so this channel is there to share projects that I have developed. now I am focusing on front end developers to add skills, develop innovations and make proud achievements.</p>
-				</div>	
-				<div class="tp">
-					<p>Top Project</p>
-				</div>
-				<div class="project3">
-					<div class="tp1">COMING SOON</div>
-					<div class="tp2">COMING SOON</div>
-					<div class="tp3">COMING SOON</div>
-				</div>
-				<div class="clear1"></div>
+	<!-- PAGE 2: About & Skills -->
+	<section id="about" class="bg-bg-gray w-full min-h-[1020px] py-0 overflow-hidden">
+		<div class="mx-[7%] px-[15px]">
+			<div class="w-1/2 max-[600px]:w-full float-left min-h-[660px]">
+				<h2 class="mt-[80px] ml-[3%] text-text-dark text-[40px] tracking-[3px] font-display uppercase">About</h2>
+				<p class="ml-[3%] mr-[3%] mt-[50px] text-justify text-[1em] tracking-[1px] leading-[27px] text-text-dark italic font-body">"Virgiawan Sagarmata Patabuga, a guy born 20 years ago is usually called Egi. since childhood, Egi has shown interest in the world of Information Technology, starting from the introduction of his father's laptop to him, he began to show interest in the IT world. from that interest to making the IT world his way of life. now Egi has chosen to take a bachelor program in the department of informatics engineering at University of Muhammadiyah Malang as a form of passion that he has built for a long time. Egi is very interested in self development in the occupied field, Currently Egi is trying to get an internship and study opportunity at one of the Big Startup"</p>
 			</div>
-		</div>
-		<div class="jarak3">
-			<span id="blog"></span>
-		</div>
-	</div>
-	
-	<div class="page4">
-		<div class="marginutama">	
-			<div class="paddingutama">
-				<div class="blog">
-					<div class="shot1">
-						<p>SHOT</p>
-					</div>
-					<div class="shot2">
-						<p>in life many important events that occur, unfortunately if not perpetuated...</p>	
-					</div>	
-				</div>
-				<div class="boxfoto">
-					<div class="bf1">
-						<div class="bf11"><img src="/images/11.jpg" width="100%" height="100%" /></div>
-						<div class="bf11"><img src="/images/12.jpg" width="100%" height="100%" /></div>
-						<div class="bf11"><img src="/images/13.jpg" width="100%" height="100%" /></div>
-						<div class="bf11"><img src="/images/14.jpg" width="100%" height="100%" /></div>
-					</div>
-					<div class="bf2">
-						<div class="bf21"><img src="/images/21.jpg" width="100%" height="100%" /></div>
-						<div class="bf22"><img src="/images/22.jpg" width="100%" height="100%" /></div>
-						<div class="bf23"><img src="/images/23.jpg" width="100%" height="100%" /></div>
-					</div>
-					<div class="bf4">
-						<div class="bf41"><img src="/images/41.jpg" width="100%" height="100%" /></div>
-						<div class="bf42"><img src="/images/42.jpg" width="100%" height="100%" /></div>
-						<div class="bf43"><img src="/images/43.jpg" width="100%" height="100%" /></div>
-						<div class="bf44"><img src="/images/44.jpg" width="100%" height="100%" /></div>
-						<div class="bf45"><img src="/images/45.jpg" width="100%" height="100%" /></div>
-					</div>
-				</div>	
+			<div class="w-1/2 max-[600px]:w-full float-left h-[660px] text-center">
+				<div class="inline-block pt-[80px] pl-[30%] max-[600px]:pl-0"><img src="/images/egi1.jpg" width="325" class="rounded-full border-[3px] border-primary" alt="Profile" /></div>
+				<div class="inline-block font-display text-[25px] text-primary pt-[40px] pl-[35%] max-[600px]:pl-0">Virgiawan Sagarmata <span class="text-[55px] tracking-[3px]">Patabuga</span></div>
 			</div>
-		</div>
-	</div>
-
-	<div class="page5">
-		<div class="marginutama">	
-			<div class="paddingutama">	
-				<div>
-					<p id="contact" class="contact">Contact</p>
-					<div class="ct1">
-						<div class="ct11"><p>Get in Touch</p></div>
-						<div class="ct12"><p><a href="mailto:egipatabuga@outlook.com" class="link">egipatabuga@outlook.com</a></p></div>
-						<div class="ct12">
-							<a href="https://maps.app.goo.gl/bopvpf6QXbtjzrx77" target="_blank" class="link">
-								<p>Tirto Utomo St, Landungsari</p>
-								<p>Malang, East Java, Indonesia 65151</p>
-							</a>
-						</div>
-					</div>
-					<div class="ct2">
-						<div class="ct111"><p>Stay Connected</p></div>
-						<div class="ct21">
-							<div class="ct211"><a href="https://github.com/egipatabuga" target="_blank"><img src="/images/github.png" width="50" /></a></div>
-							<div class="ct211"><a href="https://linkedin.com/in/egipatabuga" target="_blank"><img src="/images/linkedin.jpg" width="50" class="linkedin" /></a></div>
-							<div class="ct211"><a href="https://twitter.com/egipatabuga/" target="_blank"><img src="/images/twitter.png" width="50" /></a></div>
-							<div class="ct211"><a href="https://instagram.com/egipatabuga" target="_blank"><img src="/images/instagram.png" width="50" /></a></div>
-						</div>
-					</div>
-					<div class="ct3">
+			<div class="clear-both"></div>
+			<div class="w-[40%] max-[600px]:w-full float-left mx-[5%] min-h-[300px]">
+				<h3 class="font-display text-[25px] tracking-[3px] text-text-dark pb-[7px] uppercase">Skill's</h3>
+				<div class="pt-[20px] space-y-6">
+					{[ {n: "Kotlin", v: "75%"}, {n: "CSS 3", v: "50%"}, {n: "HTML 5", v: "70%"}, {n: "Adobe Photoshop & Premier Pro", v: "55%"} ].map(s => (
 						<div>
-							<div class="ct111"><p>External Link</p></div>
-							<div class="umm">
-								<a href="http://umm.ac.id" target="_blank">
-									<img src="/images/logoumm1.png" width="180" />
-								</a>
-							</div>	
-						</div>		
-					</div>
-					<div class="clear1"></div>
+							<p class="text-text-dark mb-1 font-body">{s.n}</p>
+							<div class="w-full h-[15px] bg-[#ddd] rounded-full overflow-hidden"><div class="h-full bg-primary" style={`width: ${s.v}`}><p class="float-right mr-2 text-[10px] text-white leading-[15px]">{s.v}</p></div></div>
+						</div>
+					))}
+				</div>
+			</div>
+			<div class="w-1/2 max-[600px]:w-full float-left h-[300px]">
+				<h3 class="font-display text-[25px] tracking-[3px] text-text-dark pb-[7px] uppercase">Future Ventures</h3>
+				<p class="text-[17px] tracking-[3px] pb-[15px] text-text-dark font-body">Teach My Self in 2020</p>
+				<ul class="pl-5 pr-10 text-justify text-[16px] text-text-dark tracking-[2px] leading-[180%] font-body">
+					<li>• Object-Oriented Programming (OOP)</li><li>• Android Developer</li><li>• Blockchain</li><li>• Cyber Security</li><li>• Full-Stack Web Developer</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- PAGE 3: My Project -->
+	<section id="project" class="bg-secondary w-full min-h-[660px] text-white overflow-hidden py-12">
+		<div class="mx-[7%] px-[15px]">
+			<h2 class="mt-[50px] text-center text-[40px] tracking-[3px] font-display uppercase">My Project</h2>
+			<p class="mt-[50px] ml-[3%] text-[15px] text-justify tracking-[2px] pr-[30px] leading-[160%] font-body">I am not the best in school or academics, but I have a high curiosity for the interests that I like. I like the development of websites and applications, so this channel is there to share projects that I have developed. now I am focusing on front end developers to add skills, develop innovations and make proud achievements.</p>
+			<h3 class="text-[25px] tracking-[3px] font-display ml-[3%] mt-[70px] mb-[40px] uppercase">Top Project</h3>
+			<div class="h-[200px] text-center ml-[3%] flex">
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed">COMING SOON</div>
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold border-x-5 border-secondary font-condensed">COMING SOON</div>
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed">COMING SOON</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- PAGE 4: Shot / Gallery -->
+	<section id="blog" class="bg-bg-gray w-full min-h-[660px] overflow-hidden py-12">
+		<div class="mx-[7%] px-[15px]">
+			<div class="text-secondary">
+				<h2 class="mt-[30px] font-display text-[40px] tracking-[3px] uppercase text-secondary">SHOT</h2>
+				<p class="mt-[15px] text-[17px] font-body text-secondary">in life many important events that occur, unfortunately if not perpetuated...</p>
+			</div>
+			<div class="mt-8 h-[460px] w-full overflow-hidden">
+				<div class="h-[30%] w-full clear-both">{[11, 12, 13, 14].map(i => (<div class="w-1/4 h-full float-left"><img src={`/images/${i}.jpg`} class="w-full h-full object-cover" /></div>))}</div>
+				<div class="h-[40%] w-full clear-both">
+					<div class="w-[30%] h-full float-left"><img src="/images/21.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[40%] h-full float-left"><img src="/images/22.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[30%] h-full float-left"><img src="/images/23.jpg" class="w-full h-full object-cover" /></div>
+				</div>
+				<div class="h-[30%] w-full clear-both">
+					<div class="w-[20%] h-full float-left"><img src="/images/41.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[25%] h-full float-left"><img src="/images/42.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[20%] h-full float-left"><img src="/images/43.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[15%] h-full float-left"><img src="/images/44.jpg" class="w-full h-full object-cover" /></div>
+					<div class="w-[20%] h-full float-left"><img src="/images/45.jpg" class="w-full h-full object-cover" /></div>
 				</div>
 			</div>
 		</div>
-	</div>
-	
-	<div class="page6">
-		<div class="marginutama">	
-			<div class="paddingutama">
-				<div class="copy"> 
-					&copy; 2020 Egi Patabuga <span class="all">All Rights Reserved</span>
+	</section>
+
+	<!-- PAGE 5: Contact (Akurasi Pixel 100%) -->
+	<section id="contact" class="bg-secondary w-full min-h-[230px] text-white py-10">
+		<div class="mx-[7%] px-[15px]">
+			<h2 class="text-[25px] pl-[10px] pt-[20px] tracking-[2px] pb-[30px] font-display uppercase">Contact</h2>
+			<div class="w-[30%] max-[600px]:w-full float-left text-[#E3E3E3]">
+				<p class="pb-[10px] text-[20px] pl-[10px] font-display uppercase">Get in Touch</p>
+				<p class="pt-[10px] text-[13px] tracking-[1px] pb-[5px] pl-[10px] font-body"><a href="mailto:egipatabuga@outlook.com" class="text-white hover:text-primary transition-colors">egipatabuga@outlook.com</a></p>
+				<div class="pt-[10px] text-[13px] tracking-[1px] pb-[5px] pl-[10px] font-body">
+					<a href="https://maps.app.goo.gl/bopvpf6QXbtjzrx77" target="_blank" class="text-white hover:text-primary transition-colors">
+						<p>Tirto Utomo St, Landungsari</p><p>Malang, East Java, Indonesia 65151</p>
+					</a>
 				</div>
-				<div class="copy2">
-					HTML 5 | CSS 3 | Front-End Developers
+			</div>
+			<div class="w-[40%] max-[600px]:w-full float-left text-center">
+				<p class="text-[20px] text-[#F6F6F6] font-display uppercase">Stay Connected</p>
+				<div class="flex justify-center space-x-2 pt-[30px]">
+					<a href="https://github.com/egipatabuga" target="_blank"><img src="/images/github.png" width="50" class="hover:opacity-80" /></a>
+					<a href="https://linkedin.com/in/egipatabuga" target="_blank"><img src="/images/linkedin.jpg" width="50" class="rounded-full hover:opacity-80" /></a>
+					<a href="https://twitter.com/egipatabuga/" target="_blank"><img src="/images/twitter.png" width="50" class="hover:opacity-80" /></a>
+					<a href="https://instagram.com/egipatabuga" target="_blank"><img src="/images/instagram.png" width="50" class="hover:opacity-80" /></a>
 				</div>
-			</div>	
-		</div>		
-	</div>
+			</div>
+			<div class="w-[30%] max-[600px]:w-full float-left text-center">
+				<p class="text-[20px] text-[#F6F6F6] font-display uppercase">External Link</p>
+				<div class="pt-[20px] flex justify-center">
+					<a href="http://umm.ac.id" target="_blank"><img src="/images/logoumm1.png" width="180" class="hover:opacity-80" /></a>
+				</div>
+			</div>
+			<div class="clear-both"></div>
+		</div>
+	</section>
+
+	<!-- PAGE 6: Footer -->
+	<section class="bg-secondary w-full h-[40px] text-center py-2 border-t border-[#333]">
+		<div class="mx-[7%] px-[15px]">
+			<p class="text-[11px] text-white tracking-[2px] font-body">&copy; 2026 Egi Patabuga <span class="text-[#707070]">All Rights Reserved</span></p>
+			<p class="text-[10px] text-[#707070] tracking-[2px] font-condensed uppercase">Astro + Tailwind v4 | PES Standard</p>
+		</div>
+	</section>
 </Layout>
