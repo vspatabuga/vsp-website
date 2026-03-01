@@ -21,7 +21,7 @@ import Layout from '../layouts/Layout.astro';
 		</ul>	
 	</nav>
 
-	<!-- SECTION 1: PARALLAX HERO -->
+	<!-- SECTION 1: HERO -->
 	<section class="relative h-[120vh] bg-parallax">
         <div class="absolute inset-0 bg-black/40 z-10"></div>
 		<div class="sticky top-0 h-screen w-full flex items-center justify-center z-20">
@@ -29,12 +29,11 @@ import Layout from '../layouts/Layout.astro';
 				<h1 class="text-white text-[80px] max-[600px]:text-[45px] tracking-[0.3em] font-display border-b border-white/20 inline-block pb-4 mb-4 uppercase">EGI PATABUGA</h1>
 				<p class="text-[20px] max-[600px]:text-[14px] text-white/60 tracking-[0.6em] font-body uppercase">Innovator | Software Engineer</p>
 			</div>
-            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30 text-white font-condensed tracking-[0.3em] text-[10px] uppercase">Scroll to Explore</div>
 		</div>
 	</section>
 
 	<!-- SECTION 2: ABOUT PREVIEW -->
-	<section class="relative h-[120vh] bg-white z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]">
+	<section id="about" class="relative h-[120vh] bg-white z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center px-[7%]">
 			<div class="grid md:grid-cols-2 gap-24 items-center">
 				<div>
@@ -49,11 +48,8 @@ import Layout from '../layouts/Layout.astro';
 					<div class="space-y-8">
 						{[ {n: "Kotlin / Mobile", v: "75%"}, {n: "Modern Web Stack", v: "85%"}, {n: "Infrastructure (IaC)", v: "70%"} ].map(s => (
 							<div class="group">
-								<div class="flex justify-between mb-2">
-									<span class="text-[12px] font-condensed tracking-[0.2em] text-gray-400 uppercase">{s.n}</span>
-									<span class="text-[12px] font-condensed text-black">{s.v}</span>
-								</div>
-								<div class="w-full h-[2px] bg-gray-100 overflow-hidden"><div class="h-full bg-black" style={`width: ${s.v}`}></div></div>
+								<div class="flex justify-between mb-2"><span class="text-[12px] font-condensed tracking-[0.2em] text-gray-400 uppercase">{s.n}</span><span class="text-[12px] font-condensed text-black">{s.v}</span></div>
+								<div class="w-full h-[2px] bg-gray-100 overflow-hidden"><div class="h-full bg-black transition-all duration-1000 ease-out" style={`width: ${s.v}`}></div></div>
 							</div>
 						))}
 					</div>
@@ -62,11 +58,45 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 3: PROJECT PREVIEW -->
-	<section class="relative h-[150vh] bg-black z-40">
+	<!-- SECTION 3: BLOG PREVIEW (NEW) -->
+	<section id="blog" class="relative bg-[#F9F9F9] py-32 z-30">
+		<div class="mx-[7%] px-[15px]">
+			<div class="mb-20">
+				<h2 class="text-black text-[45px] tracking-[0.2em] font-display uppercase">The Insights</h2>
+				<p class="text-gray-400 font-body tracking-widest uppercase text-xs mt-2 ml-1">Latest Architectural Thought</p>
+			</div>
+			
+			<div class="grid md:grid-cols-3 gap-16">
+				<!-- Featured Post (Left - 2 Columns) -->
+				<div class="md:col-span-2 group cursor-pointer">
+					<div class="aspect-video bg-black overflow-hidden mb-8">
+						<img src="/images/22.jpg" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
+					</div>
+					<p class="text-xs font-condensed tracking-[0.4em] text-gray-400 mb-4 uppercase">Infrastructure • Feb 28, 2026</p>
+					<h3 class="text-3xl font-display tracking-wide mb-6 group-hover:underline uppercase">Building a Sovereign Digital Ecosystem: The PES Architecture</h3>
+					<p class="text-gray-500 font-body leading-relaxed text-justify mb-8">An in-depth look at how we integrated Cloudflare Zero Trust, OCI, and local nodes into a unified, secure infrastructure...</p>
+                    <a href="/blog" class="text-xs font-bold tracking-[0.3em] border-b border-black pb-1 hover:text-gray-400 transition-colors uppercase">Read Article</a>
+				</div>
+
+				<!-- Sidebar Feed (Right - 1 Column) -->
+				<div class="space-y-12">
+					{[1, 2].map(i => (
+						<div class="group cursor-pointer border-b border-gray-100 pb-8">
+							<p class="text-[10px] font-condensed tracking-[0.4em] text-gray-400 mb-2 uppercase">Research • 2026</p>
+							<h4 class="text-lg font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase">The Evolution of AI Agents in CLI Environments</h4>
+                            <a href="/blog" class="mt-4 inline-block text-[10px] font-bold tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">View →</a>
+						</div>
+					))}
+                    <a href="/blog" class="block text-center py-4 border border-black/10 font-condensed tracking-[0.3em] text-[12px] hover:bg-black hover:text-white transition-all uppercase">All Publications</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- SECTION 4: PROJECT PREVIEW -->
+	<section id="project" class="relative h-[150vh] bg-black z-40 shadow-[0_-20px_50px_rgba(0,0,0,0.3)]">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<h2 class="text-white text-[50px] tracking-[0.4em] font-display uppercase mb-16">The Archive</h2>
-			<p class="max-w-3xl mx-auto text-center text-[16px] tracking-[0.15em] text-white/40 leading-[2] font-body mb-24 uppercase">A curated selection of technological research and software development projects.</p>
 			<div class="grid md:grid-cols-3 gap-1 w-full mb-24">
 				{[1, 2, 3].map(i => (
 					<div class="aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-500 cursor-pointer">
@@ -78,20 +108,18 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 4: JOURNEY PREVIEW (NEW) -->
+	<!-- SECTION 5: JOURNEY PREVIEW -->
 	<section class="relative h-[120vh] bg-white z-50">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<div class="text-center">
                 <h2 class="text-black text-[50px] tracking-[0.4em] font-display uppercase mb-12">The Journey</h2>
-                <p class="max-w-2xl mx-auto text-justify text-gray-500 leading-loose font-body mb-16 uppercase tracking-widest text-sm">
-                    Tracing the evolution of the PES Ecosystem. A technical record of research, development, and architectural milestones.
-                </p>
+                <p class="max-w-2xl mx-auto text-justify text-gray-500 leading-loose font-body mb-16 uppercase tracking-widest text-sm">Tracing the evolution of the PES Ecosystem...</p>
                 <a href="/journey" class="inline-block bg-black text-white px-12 py-4 font-condensed tracking-[0.4em] hover:bg-secondary transition-all uppercase">View Research Chronicles</a>
             </div>
 		</div>
 	</section>
 
-	<!-- SECTION 5: CONNECT (PREVIEW) -->
+	<!-- SECTION 6: CONNECT -->
 	<section id="contact" class="bg-black w-full py-32 text-white border-t border-white/5 z-[60] relative">
 		<div class="mx-[7%] grid md:grid-cols-3 gap-24 items-start">
 			<div>
