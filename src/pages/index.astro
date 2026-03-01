@@ -21,20 +21,25 @@ import Layout from '../layouts/Layout.astro';
 		</ul>	
 	</nav>
 
-	<!-- SECTION 1: STICKY HERO -->
-	<section class="relative h-[150vh] bg-black">
-		<div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
-			<div class="absolute inset-0 bg-parallax opacity-60 z-0 scale-110"></div>
-			<div class="absolute inset-0 bg-black/40 z-10"></div>
-			<div class="z-20 text-center">
+	<!-- SECTION 1: PARALLAX HERO WITH STICKY TEXT -->
+	<section class="relative h-[180vh] bg-parallax">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/40 z-10"></div>
+        
+		<div class="sticky top-0 h-screen w-full flex items-center justify-center z-20">
+			<div class="text-center">
 				<h1 class="text-white text-[80px] max-[600px]:text-[45px] tracking-[0.3em] font-display border-b border-white/20 inline-block pb-4 mb-4 uppercase">EGI PATABUGA</h1>
 				<p class="text-[20px] max-[600px]:text-[14px] text-white/60 tracking-[0.6em] font-body uppercase">Innovator | Software Engineer</p>
 			</div>
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-30 text-white font-condensed tracking-[0.3em] text-[10px] uppercase">
+                Scroll to Explore
+            </div>
 		</div>
 	</section>
 
-	<!-- SECTION 2: STICKY ABOUT -->
-	<section id="about" class="relative h-[150vh] bg-white">
+	<!-- SECTION 2: STICKY ABOUT (NO BACKGROUND IMAGE) -->
+	<section id="about" class="relative h-[150vh] bg-white z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center px-[7%]">
 			<div class="grid md:grid-cols-2 gap-24 items-center">
 				<div>
@@ -52,7 +57,7 @@ import Layout from '../layouts/Layout.astro';
 									<span class="text-[12px] font-condensed tracking-[0.2em] text-gray-400 uppercase">{s.n}</span>
 									<span class="text-[12px] font-condensed text-black">{s.v}</span>
 								</div>
-								<div class="w-full h-[2px] bg-gray-100 overflow-hidden"><div class="h-full bg-black" style={`width: ${s.v}`}></div></div>
+								<div class="w-full h-[2px] bg-gray-100 overflow-hidden"><div class="h-full bg-black transition-all duration-1000 ease-out" style={`width: ${s.v}`}></div></div>
 							</div>
 						))}
 					</div>
@@ -62,7 +67,7 @@ import Layout from '../layouts/Layout.astro';
 	</section>
 
 	<!-- SECTION 3: STICKY ARCHIVE -->
-	<section id="project" class="relative h-[150vh] bg-black">
+	<section id="project" class="relative h-[180vh] bg-black z-40">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<h2 class="text-white text-[50px] tracking-[0.4em] font-display uppercase mb-16">The Archive</h2>
 			<p class="max-w-3xl mx-auto text-center text-[16px] tracking-[0.15em] text-white/40 leading-[2] font-body mb-24 uppercase">A curated selection of technological research and software development projects.</p>
@@ -76,11 +81,11 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 4: SHOT -->
-	<section id="blog" class="relative bg-white py-32">
+	<!-- SECTION 4: SHOT (NON-STICKY) -->
+	<section id="blog" class="relative bg-white py-32 z-50">
 		<div class="mx-[7%]">
 			<div class="mb-20">
-				<h2 class="font-display text-[60px] tracking-[-0.05em] text-black/5 leading-none">THE SHOT</h2>
+				<h2 class="font-display text-[60px] tracking-[-0.05em] text-black/5 leading-none uppercase">THE SHOT</h2>
 				<p class="font-condensed tracking-[0.4em] uppercase text-[14px] text-black -mt-6 ml-4">Visual Narratives</p>
 			</div>
 			<div class="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -92,7 +97,7 @@ import Layout from '../layouts/Layout.astro';
 	</section>
 
 	<!-- SECTION 5: CONNECT -->
-	<section id="contact" class="bg-black w-full py-32 text-white border-t border-white/5">
+	<section id="contact" class="bg-black w-full py-32 text-white border-t border-white/5 z-50">
 		<div class="mx-[7%] grid md:grid-cols-3 gap-24 items-start">
 			<div>
 				<h2 class="text-[30px] tracking-[0.3em] font-display uppercase mb-12">CONNECT</h2>
@@ -112,7 +117,7 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<footer class="bg-black w-full py-12 text-center border-t border-white/5">
+	<footer class="bg-black w-full py-12 text-center border-t border-white/5 z-50">
 		<p class="text-[10px] text-white/20 tracking-[0.5em] font-condensed uppercase">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
 	</footer>
 </Layout>
