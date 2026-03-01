@@ -4,23 +4,23 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Egi Patabuga">
 	<!-- NAV -->
-	<nav x-data="{ open: false }" class="fixed top-0 left-0 w-full h-[60px] bg-white z-[1000] flex justify-between items-center px-0 shadow-sm border-b border-gray-100">
-		<button @click="open = !open" class="hidden max-[800px]:block text-[25px] text-[#585757] cursor-pointer float-right mr-5 leading-[65px] order-2 outline-none">
+	<nav x-data="{ open: false }" class="fixed top-0 left-0 w-full h-[70px] bg-white z-[1000] flex justify-between items-center px-0 shadow-md border-b border-gray-200">
+		<button @click="open = !open" class="hidden max-[800px]:block text-[30px] text-secondary cursor-pointer float-right mr-6 leading-[70px] order-2 outline-none">
 			<i class="fas fa-bars"></i>
 		</button>
 		
-		<!-- Logo VSP Integrated -->
-		<div class="h-full bg-secondary flex items-center px-6 order-1">
-			<img src="/images/vsp-logo-white.png" alt="VSP Logo" class="h-[30px] w-auto brightness-110" />
+		<!-- Logo VSP Integrated (Perfectly seamless) -->
+		<div class="h-full bg-secondary flex items-center px-10 order-1 self-stretch">
+			<img src="/images/vsp-logo-white.png" alt="VSP Logo" class="h-[45px] w-auto" />
 		</div>
 		
-		<ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-5 max-[800px]:fixed max-[800px]:w-full max-[800px]:h-screen max-[800px]:bg-[#E8E6E6] max-[800px]:top-[60px] max-[800px]:text-center max-[800px]:transition-all max-[800px]:duration-500 order-3 items-center">
-			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#about" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">ABOUT</a></li>
-			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="https://egipatabuga.medium.com" target="_blank" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">BLOG</a></li>
-			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#project" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">PROJECT</a></li>
-			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="https://github.com/vspatabuga/pes-docs" target="_blank" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">RESEARCH</a></li>
-			<li class="inline-block ml-[20px] max-[800px]:block max-[800px]:my-[25px] max-[800px]:ml-0">
-				<a @click="open = false" href="#contact" class="bg-primary text-white text-[13px] font-condensed tracking-[0.2em] px-8 py-2 rounded-[2px] uppercase hover:bg-secondary transition-all shadow-sm">CONTACT</a>
+		<ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-8 max-[800px]:fixed max-[800px]:w-full max-[800px]:h-screen max-[800px]:bg-white max-[800px]:top-[70px] max-[800px]:left-[-100%] max-[800px]:text-center max-[800px]:transition-all max-[800px]:duration-500 order-3 items-center">
+			<li class="inline-block mx-[20px] max-[800px]:block max-[800px]:my-[30px]"><a @click="open = false" href="#about" class="text-nav-gray text-[16px] font-condensed tracking-[0.25em] uppercase hover:text-black transition-all">ABOUT</a></li>
+			<li class="inline-block mx-[20px] max-[800px]:block max-[800px]:my-[30px]"><a @click="open = false" href="https://egipatabuga.medium.com" target="_blank" class="text-nav-gray text-[16px] font-condensed tracking-[0.25em] uppercase hover:text-black transition-all">BLOG</a></li>
+			<li class="inline-block mx-[20px] max-[800px]:block max-[800px]:my-[30px]"><a @click="open = false" href="#project" class="text-nav-gray text-[16px] font-condensed tracking-[0.25em] uppercase hover:text-black transition-all">PROJECT</a></li>
+			<li class="inline-block mx-[20px] max-[800px]:block max-[800px]:my-[30px]"><a @click="open = false" href="https://github.com/vspatabuga/pes-docs" target="_blank" class="text-nav-gray text-[16px] font-condensed tracking-[0.25em] uppercase hover:text-black transition-all">RESEARCH</a></li>
+			<li class="inline-block ml-[30px] max-[800px]:block max-[800px]:my-[30px] max-[800px]:ml-0 h-full self-stretch flex items-center">
+				<a @click="open = false" href="#contact" class="bg-primary text-white text-[16px] font-condensed tracking-[0.25em] px-10 py-3 rounded-[2px] uppercase hover:bg-secondary transition-all shadow-md">CONTACT</a>
 			</li>
 		</ul>	
 	</nav>
@@ -75,9 +75,9 @@ import Layout from '../layouts/Layout.astro';
 			<p class="mt-[50px] ml-[3%] text-[15px] text-justify tracking-[2px] pr-[30px] leading-[160%] font-body">I am not the best in school or academics, but I have a high curiosity for the interests that I like. I like the development of websites and applications, so this channel is there to share projects that I have developed. now I am focusing on front end developers to add skills, develop innovations and make proud achievements.</p>
 			<h3 class="text-[25px] tracking-[3px] font-display ml-[3%] mt-[70px] mb-[40px] uppercase">Top Project</h3>
 			<div class="h-[200px] text-center ml-[3%] flex">
-				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed">COMING SOON</div>
-				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold border-x-5 border-secondary font-condensed">COMING SOON</div>
-				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed">COMING SOON</div>
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed text-[20px] tracking-[0.2em]">COMING SOON</div>
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold border-x-5 border-secondary font-condensed text-[20px] tracking-[0.2em]">COMING SOON</div>
+				<div class="w-[33%] bg-[#B9BCB9] h-full flex items-center justify-center text-secondary font-bold font-condensed text-[20px] tracking-[0.2em]">COMING SOON</div>
 			</div>
 		</div>
 	</section>
