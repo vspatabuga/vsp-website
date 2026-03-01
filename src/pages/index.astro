@@ -4,18 +4,24 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Egi Patabuga">
 	<!-- NAV -->
-	<nav x-data="{ open: false }" class="fixed top-0 left-0 w-full h-[60px] bg-white z-[1000] flex justify-between items-center px-0 shadow-sm">
+	<nav x-data="{ open: false }" class="fixed top-0 left-0 w-full h-[60px] bg-white z-[1000] flex justify-between items-center px-0 shadow-sm border-b border-gray-100">
 		<button @click="open = !open" class="hidden max-[800px]:block text-[25px] text-[#585757] cursor-pointer float-right mr-5 leading-[65px] order-2 outline-none">
 			<i class="fas fa-bars"></i>
 		</button>
-		<label class="text-[#DAD5D5] font-display text-[30px] leading-[60px] px-5 py-[15px] bg-secondary tracking-normal order-1">EP</label>
 		
-		<ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-5 max-[800px]:fixed max-[800px]:w-full max-[800px]:h-screen max-[800px]:bg-[#E8E6E6] max-[800px]:top-[60px] max-[800px]:text-center max-[800px]:transition-all max-[800px]:duration-500 order-3">
-			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#about" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">About</a></li>
-			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#project" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Project</a></li>
-			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="https://egipatabuga.medium.com" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Blog</a></li>
-			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#contact" class="text-nav-gray text-[15px] px-[7px] uppercase hover:text-black">Contact</a></li>
-			<li class="inline-block mx-[5px] max-[800px]:block max-[800px]:my-[25px]"><a href="https://drive.google.com/file/d/1PKuRE1XuZaRBgvK6y4VkZZn3MK1nkuZe/view?usp=sharing" target="_blank" class="bg-primary text-white text-[15px] px-[7px] py-1 rounded-[3px] uppercase hover:bg-[#565656]">CV (PDF)</a></li>
+		<!-- Logo VSP Integrated -->
+		<div class="h-full bg-secondary flex items-center px-8 order-1">
+			<label class="text-[#DAD5D5] font-display text-[24px] tracking-[0.3em] cursor-default">VSP</label>
+		</div>
+		
+		<ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-5 max-[800px]:fixed max-[800px]:w-full max-[800px]:h-screen max-[800px]:bg-[#E8E6E6] max-[800px]:top-[60px] max-[800px]:text-center max-[800px]:transition-all max-[800px]:duration-500 order-3 items-center">
+			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#about" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">ABOUT</a></li>
+			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="https://egipatabuga.medium.com" target="_blank" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">BLOG</a></li>
+			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="#project" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">PROJECT</a></li>
+			<li class="inline-block mx-[15px] max-[800px]:block max-[800px]:my-[25px]"><a @click="open = false" href="https://github.com/vspatabuga/pes-docs" target="_blank" class="text-nav-gray text-[13px] font-condensed tracking-[0.2em] uppercase hover:text-black transition-colors">RESEARCH</a></li>
+			<li class="inline-block ml-[20px] max-[800px]:block max-[800px]:my-[25px] max-[800px]:ml-0">
+				<a @click="open = false" href="#contact" class="bg-primary text-white text-[13px] font-condensed tracking-[0.2em] px-8 py-2 rounded-[2px] uppercase hover:bg-secondary transition-all shadow-sm">CONTACT</a>
+			</li>
 		</ul>	
 	</nav>
 
@@ -23,7 +29,7 @@ import Layout from '../layouts/Layout.astro';
 	<section class="page1 bg-parallax w-full h-[700px] mt-[-5px]">
 		<div class="flex justify-center h-full pt-[170px]">
 			<div class="w-full max-w-[670px] text-center">
-				<h1 class="text-secondary text-[70px] max-[600px]:text-[40px] tracking-[13px] font-display border-b-2 border-secondary inline-block w-full">EGI PATABUGA</h1>
+				<h1 class="text-secondary text-[70px] max-[600px]:text-[40px] tracking-[13px] font-display border-b-2 border-secondary inline-block w-full uppercase">EGI PATABUGA</h1>
 				<p class="text-[30px] max-[600px]:text-[20px] text-secondary pb-5 tracking-[7px] mt-2 font-body">Student | Front-End Developer</p>
 			</div>
 		</div>
