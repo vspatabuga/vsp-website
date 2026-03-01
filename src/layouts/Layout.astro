@@ -16,44 +16,9 @@ const { title } = Astro.props;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+        <script src="https://kit.fontawesome.com/a076d05399.js" is:inline></script>
 	</head>
 	<body>
-		<nav class="fixed top-0 left-0 w-full h-16 bg-white/90 backdrop-blur-md shadow-sm z-50 flex items-center justify-between px-6 md:px-12">
-			<div class="bg-secondary text-gray-200 font-display text-2xl px-4 py-1 tracking-wider">
-				EP
-			</div>
-			
-			<div class="hidden md:flex items-center space-x-8 font-condensed uppercase text-sm tracking-widest text-gray-500">
-				<a href="#about" class="hover:text-black transition-colors">About</a>
-				<a href="#project" class="hover:text-black transition-colors">Project</a>
-				<a href="https://egipatabuga.medium.com" class="hover:text-black transition-colors">Blog</a>
-				<a href="#contact" class="hover:text-black transition-colors">Contact</a>
-				<a href="https://drive.google.com/file/d/1PKuRE1XuZaRBgvK6y4VkZZn3MK1nkuZe/view?usp=sharing" 
-				   target="_blank" 
-				   class="bg-primary text-white px-6 py-2 hover:bg-secondary transition-all">
-					CV (PDF)
-				</a>
-			</div>
-
-			<!-- Mobile Menu Button (Basic) -->
-			<button class="md:hidden text-gray-600">
-				<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-				</svg>
-			</button>
-		</nav>
-
 		<slot />
-
-		<footer class="bg-white py-12 px-6 border-t border-gray-100">
-			<div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-				<div>
-					&copy; 2026 Egi Patabuga. All Rights Reserved.
-				</div>
-				<div class="mt-4 md:mt-0 font-condensed tracking-widest uppercase">
-					Astro + Tailwind + Cloudflare
-				</div>
-			</div>
-		</footer>
 	</body>
 </html>
