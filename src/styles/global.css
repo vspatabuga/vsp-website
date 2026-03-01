@@ -50,6 +50,7 @@ body {
 
 /* Maintain original background attachment for parallax */
 .bg-parallax {
+  background-image: url('/images/bg1.jpg');
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
