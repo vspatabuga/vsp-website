@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Egi Patabuga | Portfolio">
+	<main class="parallax-container">
+		<!-- Section 1: Welcome (Parallax Hero) -->
+		<section class="parallax-section overflow-hidden">
+			<img src="/images/egi1.jpg" alt="Background" class="parallax-bg brightness-50 contrast-125 grayscale-[50%]" />
+			<div class="content-layer bg-transparent text-white text-center">
+				<h1 class="font-display text-5xl md:text-8xl tracking-[0.2em] mb-4 drop-shadow-lg">
+					EGI PATABUGA
+				</h1>
+				<p class="font-condensed text-xl md:text-2xl tracking-[0.5em] uppercase opacity-80">
+					Student | Front-End Developer
+				</p>
+			</div>
+		</section>
+
+		<!-- Section 2: About -->
+		<section id="about" class="content-layer py-24 px-6 md:px-12 bg-white">
+			<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+				<div>
+					<h2 class="font-display text-4xl mb-8 border-b-4 border-primary inline-block pb-2">About</h2>
+					<p class="text-lg leading-relaxed text-gray-600 italic">
+						"Virgiawan Sagarmata Patabuga, a guy born 20 years ago is usually called Egi. since childhood, Egi has shown interest in the world of Information Technology, starting from the introduction of his father's laptop to him, he began to show interest in the IT world. from that interest to making the IT world his way of life. now Egi has chosen to take a bachelor program in the department of informatics engineering at University of Muhammadiyah Malang as a form of passion that he has built for a long time. Egi is very interested in self development in the occupied field, Currently Egi is trying to get an internship and study opportunity at one of the Big Startup"
+					</p>
+				</div>
+				<div class="space-y-8">
+					<div class="bg-gray-50 p-8 border-l-8 border-secondary">
+						<h3 class="font-condensed text-2xl uppercase tracking-widest mb-4">Future Ventures</h3>
+						<p class="text-gray-500 mb-4">Teach My Self since 2020</p>
+						<ul class="grid grid-cols-1 gap-2 font-condensed text-sm text-gray-600 uppercase tracking-tighter">
+							<li>• Object-Oriented Programming (OOP)</li>
+							<li>• Android Developer</li>
+							<li>• Blockchain</li>
+							<li>• Cyber Security</li>
+							<li>• Full-Stack Web Developer</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: Skills -->
+		<section class="content-layer py-24 bg-gray-50 px-6">
+			<div class="max-w-4xl mx-auto">
+				<h2 class="font-display text-4xl mb-12 text-center">Skill's</h2>
+				<div class="grid gap-8">
+					{[
+						{ name: "Kotlin", val: "75%" },
+						{ name: "CSS 3", val: "50%" },
+						{ name: "HTML 5", val: "70%" },
+						{ name: "Adobe Photoshop & Premier Pro", val: "55%" }
+					].map(skill => (
+						<div class="space-y-2">
+							<div class="flex justify-between font-condensed uppercase tracking-widest text-sm">
+								<span>{skill.name}</span>
+								<span>{skill.val}</span>
+							</div>
+							<div class="h-2 bg-gray-200 w-full rounded-full overflow-hidden">
+								<div class="h-full bg-primary transition-all duration-1000" style={`width: ${skill.val}`}></div>
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: Projects -->
+		<section id="project" class="content-layer py-24 px-6 bg-white">
+			<div class="max-w-6xl mx-auto text-center">
+				<h2 class="font-display text-4xl mb-8">My Project</h2>
+				<p class="max-w-2xl mx-auto text-gray-500 mb-16">
+					I am not the best in school or academics, but I have a high curiosity for the interests that I like. I like the development of websites and applications, so this channel is there to share projects that I have developed.
+				</p>
+				<div class="grid md:grid-cols-3 gap-8">
+					{[1, 2, 3].map(i => (
+						<div class="aspect-video bg-gray-100 flex items-center justify-center font-condensed tracking-[0.3em] text-gray-400 border border-dashed border-gray-300">
+							COMING SOON
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 5: Gallery (Shot) -->
+		<section id="blog" class="content-layer py-24 px-6 bg-secondary text-white">
+			<div class="max-w-6xl mx-auto">
+				<div class="mb-12">
+					<h2 class="font-display text-6xl tracking-tighter opacity-20">SHOT</h2>
+					<p class="font-condensed tracking-widest uppercase -mt-8 ml-4">In life many important events occur...</p>
+				</div>
+				<div class="columns-2 md:grid-cols-4 gap-4 space-y-4">
+					{[11, 12, 13, 14, 21, 22, 23, 41, 42, 43, 44, 45].map(img => (
+						<img src={`/images/${img}.jpg`} alt={`Shot ${img}`} class="w-full hover:scale-105 transition-transform duration-500 rounded-sm shadow-xl" />
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 6: Contact -->
+		<section id="contact" class="content-layer py-24 px-6 bg-white border-t border-gray-100">
+			<div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-16">
+				<div>
+					<h2 class="font-display text-4xl mb-8">Contact</h2>
+					<div class="space-y-4 font-condensed">
+						<p class="uppercase text-gray-400 tracking-widest">Get in Touch</p>
+						<a href="mailto:egipatabuga@outlook.com" class="text-xl hover:text-primary transition-colors">egipatabuga@outlook.com</a>
+						<address class="not-italic text-gray-500">
+							Tirto Utomo St, Landungsari<br/>
+							Malang, East Java, Indonesia 65151
+						</address>
+					</div>
+				</div>
+				<div>
+					<h3 class="font-condensed uppercase text-gray-400 tracking-widest mb-8">Stay Connected</h3>
+					<div class="flex space-x-6">
+						{['github', 'linkedin', 'twitter', 'instagram'].map(social => (
+							<a href={`https://${social}.com/egipatabuga`} target="_blank" class="grayscale hover:grayscale-0 transition-all opacity-70 hover:opacity-100">
+								<img src={`/images/${social}${social === 'linkedin' ? '.jpg' : '.png'}`} alt={social} class="w-10 h-10 object-contain" />
+							</a>
+						))}
+					</div>
+				</div>
+				<div class="flex items-center justify-center md:justify-end opacity-20 hover:opacity-100 transition-opacity">
+					<a href="http://umm.ac.id" target="_blank">
+						<img src="/images/logoumm1.png" alt="UMM" class="w-48" />
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	/* Inline specific fixes if needed */
+</style>
