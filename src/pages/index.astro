@@ -32,24 +32,24 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 2: ABOUT PREVIEW -->
-	<section id="about" class="relative h-[120vh] bg-white z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.1)]">
+	<!-- SECTION 2: IDENTITY (BLACK VERSION) -->
+	<section id="about" class="relative h-[120vh] bg-black z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center px-[7%]">
 			<div class="grid md:grid-cols-2 gap-24 items-center">
 				<div>
-					<h2 class="text-black text-[45px] tracking-[0.2em] font-display uppercase mb-12">The Identity</h2>
-					<p class="text-justify text-[1.1em] tracking-[0.05em] leading-[1.8] text-gray-500 font-body italic border-l-4 border-black pl-8 mb-12">
-						"Virgiawan Sagarmata Patabuga, a software engineer dedicated to building seamless digital ecosystems..."
+					<h2 class="text-white text-[45px] tracking-[0.2em] font-display uppercase mb-12">The Identity</h2>
+					<p class="text-justify text-[1.1em] tracking-[0.05em] leading-[1.8] text-white/40 font-body italic border-l-4 border-white pl-8 mb-12">
+						"Virgiawan Sagarmata Patabuga, a software engineer dedicated to building seamless digital ecosystems. Focused on high-performance development and professional excellence."
 					</p>
-                    <a href="/about" class="inline-block border-b-2 border-black pb-2 text-[14px] font-condensed tracking-[0.3em] hover:translate-x-4 transition-transform duration-500 uppercase">Discover the Person →</a>
+                    <a href="/about" class="inline-block border-b-2 border-white/20 pb-2 text-[14px] text-white/60 font-condensed tracking-[0.3em] hover:text-white hover:border-white transition-all duration-500 uppercase">Discover the Person →</a>
 				</div>
 				<div class="space-y-12">
-					<h3 class="font-display text-[22px] tracking-[0.3em] text-black pb-4 border-b border-gray-200 uppercase">Core Expertise</h3>
+					<h3 class="font-display text-[22px] tracking-[0.3em] text-white pb-4 border-b border-white/10 uppercase">Core Expertise</h3>
 					<div class="space-y-8">
 						{[ {n: "Kotlin / Mobile", v: "75%"}, {n: "Modern Web Stack", v: "85%"}, {n: "Infrastructure (IaC)", v: "70%"} ].map(s => (
 							<div class="group">
-								<div class="flex justify-between mb-2"><span class="text-[12px] font-condensed tracking-[0.2em] text-gray-400 uppercase">{s.n}</span><span class="text-[12px] font-condensed text-black">{s.v}</span></div>
-								<div class="w-full h-[2px] bg-gray-100 overflow-hidden"><div class="h-full bg-black transition-all duration-1000 ease-out" style={`width: ${s.v}`}></div></div>
+								<div class="flex justify-between mb-2"><span class="text-[12px] font-condensed tracking-[0.2em] text-white/30 uppercase">{s.n}</span><span class="text-[12px] font-condensed text-white">{s.v}</span></div>
+								<div class="w-full h-[1px] bg-white/10 overflow-hidden"><div class="h-full bg-white" style={`width: ${s.v}`}></div></div>
 							</div>
 						))}
 					</div>
@@ -58,8 +58,8 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 3: BLOG PREVIEW (NEW) -->
-	<section id="blog" class="relative bg-[#F9F9F9] py-32 z-30">
+	<!-- SECTION 3: INSIGHTS (WHITE VERSION) -->
+	<section id="blog" class="relative bg-white py-32 z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]">
 		<div class="mx-[7%] px-[15px]">
 			<div class="mb-20">
 				<h2 class="text-black text-[45px] tracking-[0.2em] font-display uppercase">The Insights</h2>
@@ -67,40 +67,36 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 			
 			<div class="grid md:grid-cols-3 gap-16">
-				<!-- Featured Post (Left - 2 Columns) -->
 				<div class="md:col-span-2 group cursor-pointer">
 					<div class="aspect-video bg-black overflow-hidden mb-8">
 						<img src="/images/22.jpg" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
 					</div>
 					<p class="text-xs font-condensed tracking-[0.4em] text-gray-400 mb-4 uppercase">Infrastructure • Feb 28, 2026</p>
-					<h3 class="text-3xl font-display tracking-wide mb-6 group-hover:underline uppercase">Building a Sovereign Digital Ecosystem: The PES Architecture</h3>
-					<p class="text-gray-500 font-body leading-relaxed text-justify mb-8">An in-depth look at how we integrated Cloudflare Zero Trust, OCI, and local nodes into a unified, secure infrastructure...</p>
+					<h3 class="text-3xl font-display tracking-wide mb-6 group-hover:underline uppercase text-black">Building a Sovereign Digital Ecosystem</h3>
+					<p class="text-gray-500 font-body leading-relaxed text-justify mb-8">An in-depth look at the integration of Zero Trust and Cloud Infrastructure...</p>
                     <a href="/blog" class="text-xs font-bold tracking-[0.3em] border-b border-black pb-1 hover:text-gray-400 transition-colors uppercase">Read Article</a>
 				</div>
-
-				<!-- Sidebar Feed (Right - 1 Column) -->
 				<div class="space-y-12">
 					{[1, 2].map(i => (
 						<div class="group cursor-pointer border-b border-gray-100 pb-8">
 							<p class="text-[10px] font-condensed tracking-[0.4em] text-gray-400 mb-2 uppercase">Research • 2026</p>
-							<h4 class="text-lg font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase">The Evolution of AI Agents in CLI Environments</h4>
-                            <a href="/blog" class="mt-4 inline-block text-[10px] font-bold tracking-[0.2em] uppercase opacity-0 group-hover:opacity-100 transition-opacity">View →</a>
+							<h4 class="text-lg font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase text-black">The Evolution of AI Agents</h4>
 						</div>
 					))}
-                    <a href="/blog" class="block text-center py-4 border border-black/10 font-condensed tracking-[0.3em] text-[12px] hover:bg-black hover:text-white transition-all uppercase">All Publications</a>
+                    <a href="/blog" class="block text-center py-4 border border-black/10 font-condensed tracking-[0.3em] text-[12px] hover:bg-black hover:text-white transition-all uppercase text-black">All Publications</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- SECTION 4: PROJECT PREVIEW -->
-	<section id="project" class="relative h-[150vh] bg-black z-40 shadow-[0_-20px_50px_rgba(0,0,0,0.3)]">
+	<!-- SECTION 4: ARCHIVE (BLACK VERSION) -->
+	<section id="project" class="relative h-[150vh] bg-black z-40">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<h2 class="text-white text-[50px] tracking-[0.4em] font-display uppercase mb-16">The Archive</h2>
 			<div class="grid md:grid-cols-3 gap-1 w-full mb-24">
 				{[1, 2, 3].map(i => (
 					<div class="aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-500 cursor-pointer">
-						<div class="text-center"><p class="font-condensed tracking-[0.5em] text-[12px] opacity-40 group-hover:opacity-100 mb-2">PROJECT 0{i}</p><p class="font-display tracking-[0.2em] text-[18px]">COMING SOON</p></div>
+						<div class="text-center"><p class="font-condensed tracking-[0.5em] text-[12px] opacity-40 group-hover:opacity-100 mb-2 text-white">PROJECT 0{i}</p><p class="font-display tracking-[0.2em] text-[18px] text-white group-hover:text-black">COMING SOON</p></div>
 					</div>
 				))}
 			</div>
@@ -108,7 +104,7 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 5: JOURNEY PREVIEW -->
+	<!-- SECTION 5: JOURNEY (WHITE VERSION) -->
 	<section class="relative h-[120vh] bg-white z-50">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<div class="text-center">
@@ -123,25 +119,25 @@ import Layout from '../layouts/Layout.astro';
 	<section id="contact" class="bg-black w-full py-32 text-white border-t border-white/5 z-[60] relative">
 		<div class="mx-[7%] grid md:grid-cols-3 gap-24 items-start">
 			<div>
-				<h2 class="text-[30px] tracking-[0.3em] font-display uppercase mb-12">CONNECT</h2>
+				<h2 class="text-[30px] tracking-[0.3em] font-display uppercase mb-12 text-white">CONNECT</h2>
 				<div class="space-y-6 font-condensed tracking-[0.2em] text-[14px]">
-					<p class="text-white/30 uppercase">Location</p>
-					<div class="text-white/40 leading-loose uppercase text-[12px]"><p>Ciputat, South Tangerang</p><p>Indonesia 15411</p></div>
+					<p class="text-white/30 uppercase text-white">Location</p>
+					<div class="text-white/40 leading-loose uppercase text-[12px] text-white"><p>Ciputat, South Tangerang</p><p>Indonesia 15411</p></div>
 				</div>
-                <a href="/contact" class="mt-12 inline-block border-b border-white/20 pb-2 text-[12px] font-condensed tracking-[0.3em] hover:text-primary transition-colors uppercase">Get in touch →</a>
+                <a href="/contact" class="mt-12 inline-block border-b border-white/20 pb-2 text-[12px] font-condensed tracking-[0.3em] hover:text-white transition-colors uppercase text-white">Get in touch →</a>
 			</div>
 			<div class="text-center">
-				<p class="text-[14px] font-condensed tracking-[0.4em] text-white/30 uppercase mb-12">Presence</p>
+				<p class="text-[14px] font-condensed tracking-[0.4em] text-white/30 uppercase mb-12 text-white">Presence</p>
 				<div class="flex justify-center space-x-8">{['github', 'linkedin', 'twitter', 'instagram'].map(s => (<a href={`https://${s}.com/egipatabuga`} target="_blank" class="invert opacity-30 hover:opacity-100 transition-all duration-500"><img src={`/images/${s}${s === 'linkedin' ? '.jpg' : '.png'}`} alt={s} class="w-8 h-8 object-contain" /></a>))}</div>
 			</div>
 			<div class="flex flex-col items-center md:items-end">
-				<p class="text-[14px] font-condensed tracking-[0.4em] text-white/30 uppercase mb-12">Affiliation</p>
+				<p class="text-[14px] font-condensed tracking-[0.4em] text-white/30 uppercase mb-12 text-white">Affiliation</p>
 				<a href="http://umm.ac.id" target="_blank" class="opacity-20 hover:opacity-100 transition-all duration-700"><img src="/images/logoumm1.png" alt="UMM" class="w-48 grayscale invert" /></a>
 			</div>
 		</div>
 	</section>
 
 	<footer class="bg-black w-full py-12 text-center border-t border-white/5 z-[60] relative">
-		<p class="text-[10px] text-white/20 tracking-[0.5em] font-condensed uppercase">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
+		<p class="text-[10px] text-white/20 tracking-[0.5em] font-condensed uppercase text-white">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
 	</footer>
 </Layout>
