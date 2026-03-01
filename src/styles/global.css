@@ -17,28 +17,21 @@
 @font-face {
   font-family: 'Julius Sans One';
   src: url('/fonts/JuliusSansOne-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  font-weight: normal; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Open Sans';
   src: url('/fonts/OpenSans-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  font-weight: normal; font-style: normal; font-display: swap;
 }
 
 @font-face {
   font-family: 'Roboto Condensed';
   src: url('/fonts/RobotoCondensed-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+  font-weight: normal; font-style: normal; font-display: swap;
 }
 
-/* Global Fixes */
 :root {
   scroll-behavior: smooth;
 }
@@ -56,3 +49,20 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
 }
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Legacy Utilities preserved for layout accuracy */
+.marginutama { margin-right: 7%; margin-left: 7%; padding-left: 15px; padding-right: 15px; }
+.paddingutama { padding-left: 15px; padding-right: 15px; }
+.clear-both { clear: both; }
