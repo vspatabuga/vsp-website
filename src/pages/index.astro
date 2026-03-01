@@ -24,16 +24,14 @@ import Layout from '../layouts/Layout.astro';
 	<!-- SECTION 1: HERO -->
 	<section class="relative h-[120vh] bg-parallax">
         <div class="absolute inset-0 bg-black/40 z-10"></div>
-		<div class="sticky top-0 h-screen w-full flex items-center justify-center z-20">
-			<div class="text-center">
-				<h1 class="text-white text-[80px] max-[600px]:text-[45px] tracking-[0.3em] font-display border-b border-white/20 inline-block pb-4 mb-4 uppercase">EGI PATABUGA</h1>
-				<p class="text-[20px] max-[600px]:text-[14px] text-white/60 tracking-[0.6em] font-body uppercase">Innovator | Software Engineer</p>
-			</div>
+		<div class="sticky top-0 h-screen w-full flex items-center justify-center z-20 text-center">
+			<h1 class="text-white text-[80px] max-[600px]:text-[45px] tracking-[0.3em] font-display border-b border-white/20 inline-block pb-4 mb-4 uppercase">EGI PATABUGA</h1>
+			<p class="text-[20px] max-[600px]:text-[14px] text-white/60 tracking-[0.6em] font-body uppercase">Innovator | Software Engineer</p>
 		</div>
 	</section>
 
-	<!-- SECTION 2: IDENTITY (BLACK VERSION) -->
-	<section id="about" class="relative h-[120vh] bg-black z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)]">
+	<!-- SECTION 2: IDENTITY -->
+	<section id="about" class="relative h-[150vh] bg-black z-30">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center px-[7%]">
 			<div class="grid md:grid-cols-2 gap-24 items-center">
 				<div>
@@ -58,45 +56,53 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 3: INSIGHTS (WHITE VERSION) -->
-	<section id="blog" class="relative bg-white py-32 z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]">
-		<div class="mx-[7%] px-[15px]">
-			<div class="mb-20">
+	<!-- SECTION 3: INSIGHTS (STICKY REVISED) -->
+	<section id="blog" class="relative h-[180vh] bg-white z-30 shadow-[0_-20px_50px_rgba(0,0,0,0.05)]">
+		<div class="sticky top-0 h-screen w-full flex flex-col justify-center px-[7%]">
+			<div class="mb-16">
 				<h2 class="text-black text-[45px] tracking-[0.2em] font-display uppercase">The Insights</h2>
 				<p class="text-gray-400 font-body tracking-widest uppercase text-xs mt-2 ml-1">Latest Architectural Thought</p>
 			</div>
 			
-			<div class="grid md:grid-cols-3 gap-16">
+			<div class="grid md:grid-cols-3 gap-16 items-start">
+				<!-- Featured Post -->
 				<div class="md:col-span-2 group cursor-pointer">
 					<div class="aspect-video bg-black overflow-hidden mb-8">
-						<img src="/images/22.jpg" class="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700" />
+						<img src="/images/22.jpg" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" />
 					</div>
 					<p class="text-xs font-condensed tracking-[0.4em] text-gray-400 mb-4 uppercase">Infrastructure • Feb 28, 2026</p>
 					<h3 class="text-3xl font-display tracking-wide mb-6 group-hover:underline uppercase text-black">Building a Sovereign Digital Ecosystem</h3>
 					<p class="text-gray-500 font-body leading-relaxed text-justify mb-8">An in-depth look at the integration of Zero Trust and Cloud Infrastructure...</p>
                     <a href="/blog" class="text-xs font-bold tracking-[0.3em] border-b border-black pb-1 hover:text-gray-400 transition-colors uppercase">Read Article</a>
 				</div>
-				<div class="space-y-12">
-					{[1, 2].map(i => (
-						<div class="group cursor-pointer border-b border-gray-100 pb-8">
-							<p class="text-[10px] font-condensed tracking-[0.4em] text-gray-400 mb-2 uppercase">Research • 2026</p>
-							<h4 class="text-lg font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase text-black">The Evolution of AI Agents</h4>
+
+				<!-- Sidebar Feed with Thumbnails -->
+				<div class="space-y-10">
+					{[11, 12].map(i => (
+						<div class="flex gap-6 group cursor-pointer border-b border-gray-100 pb-6 items-center">
+							<div class="w-24 h-24 bg-gray-100 flex-shrink-0 overflow-hidden">
+                                <img src={`/images/${i}.jpg`} class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                            </div>
+                            <div class="flex flex-col">
+							    <p class="text-[9px] font-condensed tracking-[0.4em] text-gray-400 mb-2 uppercase">Research • 2026</p>
+							    <h4 class="text-sm font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase text-black leading-snug">The Evolution of AI Agents in CLI</h4>
+                            </div>
 						</div>
 					))}
-                    <a href="/blog" class="block text-center py-4 border border-black/10 font-condensed tracking-[0.3em] text-[12px] hover:bg-black hover:text-white transition-all uppercase text-black">All Publications</a>
+                    <a href="/blog" class="block text-center py-4 border border-black font-condensed tracking-[0.3em] text-[12px] hover:bg-black hover:text-white transition-all uppercase text-black mt-8">All Publications</a>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- SECTION 4: ARCHIVE (BLACK VERSION) -->
-	<section id="project" class="relative h-[150vh] bg-black z-40">
+	<!-- SECTION 4: ARCHIVE -->
+	<section id="project" class="relative h-[180vh] bg-black z-40 shadow-[0_-20px_50px_rgba(0,0,0,0.3)]">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
 			<h2 class="text-white text-[50px] tracking-[0.4em] font-display uppercase mb-16">The Archive</h2>
 			<div class="grid md:grid-cols-3 gap-1 w-full mb-24">
 				{[1, 2, 3].map(i => (
 					<div class="aspect-[4/5] bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-500 cursor-pointer">
-						<div class="text-center"><p class="font-condensed tracking-[0.5em] text-[12px] opacity-40 group-hover:opacity-100 mb-2 text-white">PROJECT 0{i}</p><p class="font-display tracking-[0.2em] text-[18px] text-white group-hover:text-black">COMING SOON</p></div>
+						<div class="text-center"><p class="font-condensed tracking-[0.5em] text-[12px] opacity-40 group-hover:opacity-100 mb-2 text-white">PROJECT 0{i}</p><p class="font-display tracking-[0.2em] text-[18px] text-white group-hover:text-black uppercase">Coming Soon</p></div>
 					</div>
 				))}
 			</div>
@@ -104,12 +110,12 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 5: JOURNEY (WHITE VERSION) -->
-	<section class="relative h-[120vh] bg-white z-50">
+	<!-- SECTION 5: JOURNEY -->
+	<section class="relative h-[150vh] bg-white z-50">
 		<div class="sticky top-0 h-screen w-full flex flex-col justify-center items-center px-[7%]">
-			<div class="text-center">
+			<div class="text-center max-w-4xl">
                 <h2 class="text-black text-[50px] tracking-[0.4em] font-display uppercase mb-12">The Journey</h2>
-                <p class="max-w-2xl mx-auto text-justify text-gray-500 leading-loose font-body mb-16 uppercase tracking-widest text-sm">Tracing the evolution of the PES Ecosystem...</p>
+                <p class="text-justify text-gray-500 leading-loose font-body mb-16 uppercase tracking-widest text-sm border-l-4 border-black pl-8 ml-4">Tracing the evolution of the PES Ecosystem. A technical record of research, development, and architectural milestones that define our path forward.</p>
                 <a href="/journey" class="inline-block bg-black text-white px-12 py-4 font-condensed tracking-[0.4em] hover:bg-secondary transition-all uppercase">View Research Chronicles</a>
             </div>
 		</div>
