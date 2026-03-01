@@ -13,7 +13,6 @@ import Layout from '../layouts/Layout.astro';
 		<button @click="open = !open" class="hidden max-[1024px]:block text-[25px] text-white cursor-pointer float-right mr-6 leading-[60px] order-2 outline-none"><i class="fas fa-bars"></i></button>
 		<a href="/" class="h-full flex items-center px-10 order-1"><img src="/images/vsp-logo-white.png" alt="VSP Logo" class="h-[40px] w-auto hover:scale-105 transition-transform duration-300" /></a>
 		
-        <!-- Responsive Menu -->
 		<ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-10 items-center order-3 max-[1024px]:fixed max-[1024px]:w-full max-[1024px]:h-screen max-[1024px]:bg-black max-[1024px]:top-[60px] max-[1024px]:flex-col max-[1024px]:justify-center max-[1024px]:transition-all max-[1024px]:duration-500">
 			<li class="mx-[15px] max-[1024px]:my-6"><a href="/about" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">ABOUT</a></li>
 			<li class="mx-[15px] max-[1024px]:my-6"><a href="/blog" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">BLOG</a></li>
@@ -34,24 +33,29 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 2: IDENTITY -->
-	<section id="about" class="relative min-h-screen lg:h-[180vh] bg-black z-30">
+	<!-- SECTION 2: IDENTITY (Restored Components) -->
+	<section id="about" class="relative min-h-screen lg:h-[180vh] bg-black z-30 shadow-2xl">
 		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
 			<div class="grid lg:grid-cols-5 gap-16 lg:gap-32 items-start">
 				<div class="lg:col-span-3">
 					<h2 class="text-white text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase mb-12">The Identity</h2>
-					<p class="text-justify text-[1.1em] lg:text-[1.15em] tracking-[0.05em] leading-[2.2] text-white/40 font-body italic border-l-4 lg:border-l-8 border-white pl-8 lg:pl-12 mb-16">
-						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction..."
+					<p class="text-justify text-[1.1em] lg:text-[1.15em] tracking-[0.05em] leading-[2.2] text-white/40 font-body italic border-l-4 lg:border-l-8 border-white pl-8 lg:pl-12 mb-16 max-w-2xl">
+						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction. I specialize in building sovereign systems that empower innovation through security, intelligence, and scalable engineering."
 					</p>
                     <a href="/about" class="inline-block border-b border-white/30 pb-3 text-[14px] lg:text-[15px] text-white/60 font-condensed tracking-[0.4em] hover:text-white transition-all uppercase">Explore Biography →</a>
 				</div>
 				<div class="lg:col-span-2 lg:pt-12">
 					<h3 class="font-display text-[20px] lg:text-[24px] tracking-[0.3em] text-white pb-6 border-b border-white/10 uppercase mb-12">System Expertise</h3>
 					<div class="space-y-10">
-						{[ {n: "Cloud Architecture", v: "85%"}, {n: "Zero Trust Networking", v: "90%"}, {n: "AI Integration", v: "75%"} ].map(s => (
+						{[ 
+                            {n: "Cloud Architecture (OCI/GCP)", v: "85%"}, 
+                            {n: "Zero Trust Networking", v: "90%"}, 
+                            {n: "AI Integration (LLM/Edge)", v: "75%"},
+                            {n: "Full-Stack System Design", v: "80%"} 
+                        ].map(s => (
 							<div class="group">
 								<div class="flex justify-between mb-3 text-[12px] lg:text-[13px] tracking-[0.3em]"><span class="text-white/30 uppercase group-hover:text-white transition-colors">{s.n}</span><span class="text-white">{s.v}</span></div>
-								<div class="w-full h-[1px] bg-white/10 overflow-hidden"><div class="h-full bg-white transition-all duration-1000" style={`width: ${s.v}`}></div></div>
+								<div class="w-full h-[1px] bg-white/10 overflow-hidden"><div class="h-full bg-white transition-all duration-1000 ease-out" style={`width: ${s.v}`}></div></div>
 							</div>
 						))}
 					</div>
@@ -60,7 +64,7 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 3: INSIGHTS -->
+	<!-- SECTION 3: INSIGHTS (Restored Components) -->
 	<section id="blog" class="relative min-h-screen lg:h-[200vh] bg-white z-30 shadow-inner">
 		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
 			<div class="mb-16 lg:mb-20 flex flex-col lg:flex-row justify-between lg:items-end border-b border-gray-100 pb-8">
@@ -68,19 +72,30 @@ import Layout from '../layouts/Layout.astro';
                     <h2 class="text-black text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase">The Insights</h2>
 				    <p class="text-gray-400 font-body tracking-[0.5em] uppercase text-[10px] lg:text-[11px] mt-2 ml-1">Architectural Records & Technical Research</p>
                 </div>
+                <a href="/blog" class="hidden lg:block text-[11px] font-bold tracking-[0.4em] text-black hover:text-gray-400 transition-colors uppercase pb-1">View All Records</a>
 			</div>
 			<div class="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
 				<div class="lg:col-span-8 group cursor-pointer">
 					<div class="aspect-video lg:aspect-[21/9] bg-black overflow-hidden mb-10 shadow-2xl">
 						<img src="/images/22.jpg" class="w-full h-full object-cover grayscale opacity-50 group-hover:scale-105 group-hover:opacity-100 transition-all duration-1000" />
 					</div>
-					<h3 class="text-2xl lg:text-4xl font-display tracking-wide mb-8 group-hover:underline uppercase text-black leading-tight">Implementing Multi-Cloud Zero Trust</h3>
+					<p class="text-[11px] font-condensed tracking-[0.5em] text-gray-400 mb-6 uppercase">System Infrastructure • 2026</p>
+					<h3 class="text-2xl lg:text-4xl font-display tracking-wide mb-8 group-hover:underline uppercase text-black leading-tight">Implementing Multi-Cloud Zero Trust: A Case Study on the PES Ecosystem</h3>
+					<p class="text-gray-500 font-body leading-relaxed text-justify mb-10 max-w-3xl italic">"How we unified OCI and GCP into a single secure plane through Cloudflare's tunnel architecture..."</p>
+                    <a href="/blog" class="text-[11px] font-bold tracking-[0.4em] border-b-2 border-black pb-2 hover:text-gray-400 transition-colors uppercase">Read Article</a>
 				</div>
 				<div class="lg:col-span-4 space-y-10 border-l border-gray-100 lg:pl-12">
-					{[ { t: "The Anatomy of CLI-Based AI Agents", i: "11" }, { t: "Scaling Private Servers with OCI", i: "12" } ].map(post => (
+					{[ 
+                        { t: "The Anatomy of CLI-Based AI Agents", c: "AI Engineering", i: "11" },
+                        { t: "Scaling Private Servers with OCI Ampere", c: "Cloud Compute", i: "12" },
+                        { t: "The Philosophy of Minimalist Code", c: "Development", i: "13" }
+                    ].map(post => (
 						<div class="flex gap-6 group cursor-pointer items-center">
-							<div class="w-20 h-20 lg:w-28 lg:h-28 bg-gray-100 flex-shrink-0 overflow-hidden shadow-lg"><img src={`/images/${post.i}.jpg`} class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" /></div>
-                            <h4 class="text-[12px] lg:text-sm font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase text-black leading-snug">{post.t}</h4>
+							<div class="w-20 h-20 lg:w-28 lg:h-28 bg-gray-100 flex-shrink-0 overflow-hidden shadow-lg border border-gray-50"><img src={`/images/${post.i}.jpg`} class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" /></div>
+                            <div class="flex flex-col">
+                                <p class="text-[9px] font-condensed tracking-[0.4em] text-gray-400 mb-2 uppercase">{post.c}</p>
+							    <h4 class="text-[12px] lg:text-sm font-display tracking-tight group-hover:text-gray-500 transition-colors uppercase text-black leading-snug">{post.t}</h4>
+                            </div>
 						</div>
 					))}
                     <a href="/blog" class="block text-center py-4 border border-black font-condensed tracking-[0.4em] text-[12px] hover:bg-black hover:text-white transition-all uppercase text-black mt-8">All Publications</a>
@@ -89,14 +104,23 @@ import Layout from '../layouts/Layout.astro';
 		</div>
 	</section>
 
-	<!-- SECTION 4: ARCHIVE -->
+	<!-- SECTION 4: ARCHIVE (Restored Components) -->
 	<section id="project" class="relative min-h-screen lg:h-[220vh] bg-black z-40">
 		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center items-center px-[10%] py-32 lg:py-0">
 			<h2 class="text-white text-[40px] lg:text-[60px] tracking-[0.45em] font-display uppercase mb-16 lg:mb-20 text-center">The Archive</h2>
 			<div class="grid lg:grid-cols-3 gap-6 lg:gap-4 w-full mb-20 lg:mb-32 max-w-7xl">
-				{[ { n: "PES Cortex Engine", s: "LLM / Automation" }, { n: "Black-Pearl Terminal", s: "OS Optimization" }, { n: "Zero-Trust Mesh", s: "Networking / IaC" } ].map(p => (
-					<div class="aspect-[3/4] bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-700 cursor-pointer shadow-2xl overflow-hidden px-6 text-center">
-                        <div class="z-10"><p class="font-condensed tracking-[0.6em] text-[10px] lg:text-[11px] opacity-30 group-hover:opacity-100 mb-4 text-white uppercase">{p.s}</p><p class="font-display tracking-[0.3em] text-[20px] lg:text-[24px] text-white group-hover:text-black uppercase leading-tight">{p.n}</p></div>
+				{[ 
+                    { n: "PES Cortex Engine", s: "LLM / Automation", i: "01" },
+                    { n: "Black-Pearl Terminal", s: "OS Optimization", i: "02" },
+                    { n: "Zero-Trust Mesh", s: "Networking / IaC", i: "03" }
+                ].map(p => (
+					<div class="aspect-[3/4] bg-white/5 border border-white/10 flex items-center justify-center group hover:bg-white hover:text-black transition-all duration-700 cursor-pointer shadow-2xl relative overflow-hidden px-8 text-center">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity bg-[url('/images/bg1.jpg')] bg-cover"></div>
+						<div class="z-10">
+                            <p class="font-condensed tracking-[0.6em] text-[10px] lg:text-[11px] opacity-30 group-hover:opacity-100 mb-4 text-white uppercase">{p.s}</p>
+                            <p class="font-display tracking-[0.3em] text-[20px] lg:text-[24px] text-white group-hover:text-black uppercase leading-tight mb-2">{p.n}</p>
+                            <p class="text-[10px] font-condensed tracking-[0.4em] text-white/20 group-hover:text-black/40 uppercase">Project {p.i}</p>
+                        </div>
 					</div>
 				))}
 			</div>
@@ -123,13 +147,13 @@ import Layout from '../layouts/Layout.astro';
 			<div class="space-y-12">
 				<h2 class="text-[30px] lg:text-[35px] tracking-[0.4em] font-display uppercase border-b border-white/10 pb-6">CONNECT</h2>
 				<div class="space-y-10 font-condensed tracking-[0.3em] text-[14px]">
-					<div><p class="text-white/20 uppercase mb-4 text-[11px]">Location</p><div class="text-white/50 leading-loose uppercase text-[14px]"><p>Ciputat, South Tangerang</p><p>Indonesia 15411</p></div></div>
+					<div><p class="text-white/20 uppercase mb-4 text-[11px]">Location</p><div class="text-white/50 leading-loose uppercase text-[14px] font-body"><p>Ciputat, South Tangerang</p><p>Indonesia 15411</p></div></div>
 				</div>
                 <a href="/contact" class="inline-block border-b-2 border-white/10 pb-3 text-[13px] font-condensed tracking-[0.4em] hover:text-white transition-all uppercase">Get in touch →</a>
 			</div>
 			<div class="text-center">
 				<p class="text-[12px] font-condensed tracking-[0.5em] text-white/20 uppercase mb-12">Presence</p>
-				<div class="flex justify-center space-x-10">{['github', 'linkedin', 'twitter', 'instagram'].map(s => (<a href={`https://${s}.com/egipatabuga`} target="_blank" class="invert opacity-20 hover:opacity-100 transition-all duration-700"><img src={`/images/${s}${s === 'linkedin' ? '.jpg' : '.png'}`} alt={s} class="w-8 h-8 object-contain" /></a>))}</div>
+				<div class="flex justify-center space-x-10">{['github', 'linkedin', 'twitter', 'instagram'].map(s => (<a href={`https://${s}.com/egipatabuga`} target="_blank" class="invert opacity-20 hover:opacity-100 transition-all duration-700 hover:scale-125"><img src={`/images/${s}${s === 'linkedin' ? '.jpg' : '.png'}`} alt={s} class="w-10 h-10 object-contain" /></a>))}</div>
 			</div>
 			<div class="flex flex-col items-center md:items-end">
 				<p class="text-[12px] font-condensed tracking-[0.5em] text-white/20 uppercase mb-12">Affiliation</p>
@@ -139,6 +163,6 @@ import Layout from '../layouts/Layout.astro';
 	</section>
 
 	<footer class="bg-black w-full py-16 text-center border-t border-white/5 z-[60] relative">
-		<p class="text-[10px] text-white/10 tracking-[0.5em] font-condensed uppercase">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
+		<p class="text-[11px] text-white/10 tracking-[0.5em] font-condensed uppercase font-bold">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
 	</footer>
 </Layout>
