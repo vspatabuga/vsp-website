@@ -45,6 +45,21 @@ const projects = [
     }
 ];
 
+const techLogos = [
+    { name: "Cloudflare", icon: "https://cdn.simpleicons.org/cloudflare/F38020" },
+    { name: "Terraform", icon: "https://cdn.simpleicons.org/terraform/7B42BC" },
+    { name: "Docker", icon: "https://cdn.simpleicons.org/docker/2496ED" },
+    { name: "Oracle", icon: "https://cdn.simpleicons.org/oracle/F80000" },
+    { name: "Google Cloud", icon: "https://cdn.simpleicons.org/googlecloud/4285F4" },
+    { name: "AWS", icon: "https://cdn.simpleicons.org/amazonaws/232F3E" },
+    { name: "Python", icon: "https://cdn.simpleicons.org/python/3776AB" },
+    { name: "Solidity", icon: "https://cdn.simpleicons.org/solidity/363636" },
+    { name: "Tailscale", icon: "https://cdn.simpleicons.org/tailscale/4433FF" },
+    { name: "Wireguard", icon: "https://cdn.simpleicons.org/wireguard/881717" },
+    { name: "Astro", icon: "https://cdn.simpleicons.org/astro/FF5D01" },
+    { name: "GitHub", icon: "https://cdn.simpleicons.org/github/FFFFFF" }
+];
+
 const specializations = [
     {
         title: "Sovereign Infrastructure",
@@ -87,7 +102,7 @@ const specializations = [
             </header>
 
             {/* IDENTITY SECTION */}
-            <section class="mb-24 lg:mb-40">
+            <section class="mb-24 lg:mb-32">
                 <div class="grid lg:grid-cols-12 gap-12 lg:gap-24 items-start">
                     <div class="lg:col-span-4">
                         <h2 class="text-3xl lg:text-4xl font-display uppercase tracking-tight text-white mb-6 border-l-4 border-white pl-6">
@@ -109,21 +124,35 @@ const specializations = [
             </section>
         </div>
 
-        {/* REFINED HORIZONTAL SLIDER */}
+        {/* INTERACTIVE TECH MARQUEE */}
+        <section class="mb-32 border-y border-white/5 py-12 bg-white/[0.01]">
+            <div class="mb-10 px-[7%]">
+                <span class="text-[9px] font-black tracking-[0.5em] text-white/20 uppercase">Core Technological Stack</span>
+            </div>
+            <div class="relative flex overflow-hidden">
+                <div class="flex animate-marquee-slow items-center gap-20 whitespace-nowrap">
+                    {[...techLogos, ...techLogos].map((logo) => (
+                        <div class="group flex items-center gap-4 transition-all duration-500 cursor-default grayscale opacity-20 hover:grayscale-0 hover:opacity-100">
+                            <img src={logo.icon} alt={logo.name} class="h-8 w-auto transition-transform duration-500 group-hover:scale-110" />
+                            <span class="text-[11px] font-display font-bold tracking-[0.3em] text-white uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">{logo.name}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        {/* HORIZONTAL SLIDER */}
         <div class="relative group">
             <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing pb-20 scroll-px-[7%] px-[7%] gap-10 lg:gap-16">
-                
                 {projects.map((project) => (
                     <div class="flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[35vw] snap-start">
                         <a href={project.url} target="_blank" class="block group/card relative aspect-[3/4] md:aspect-[4/5] bg-black border border-white/10 overflow-hidden transition-all duration-700 hover:border-white/40 shadow-2xl">
                             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover/card:opacity-10 transition-opacity duration-1000"></div>
-                            
                             <div class="h-full flex flex-col justify-between p-8 md:p-14 relative z-10">
                                 <div class="flex justify-between items-start">
                                     <span class="text-[9px] font-black tracking-[0.5em] text-white/30 uppercase font-condensed">{project.category}</span>
                                     <span class="font-display text-3xl lg:text-5xl text-white/10 group-hover/card:text-white transition-colors duration-700">{project.id}</span>
                                 </div>
-
                                 <div class="space-y-6">
                                     <h2 class="text-2xl lg:text-4xl font-display tracking-tight text-white uppercase leading-[1.1]">
                                         {project.name}
@@ -131,29 +160,22 @@ const specializations = [
                                     <p class="text-white/40 text-[11px] font-body leading-relaxed line-clamp-3 italic opacity-0 group-hover/card:opacity-100 transition-all duration-700 translate-y-4 group-hover/card:translate-y-0">
                                         "{project.description}"
                                     </p>
-                                    
                                     <div class="flex flex-wrap gap-2 pt-2">
                                         {project.stack.map(s => (
                                             <span class="px-3 py-1 bg-white text-black text-[8px] font-black uppercase tracking-widest rounded-sm">{s}</span>
                                         ))}
                                     </div>
                                 </div>
-
                                 <div class="pt-8">
                                     <span class="text-[9px] font-bold tracking-[0.4em] border-b border-white pb-1.5 hover:text-white/60 hover:border-white/60 transition-all uppercase font-condensed">Access Repository</span>
                                 </div>
                             </div>
-
                             <div class="absolute inset-0 pointer-events-none opacity-10 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                         </a>
                     </div>
                 ))}
-
-                {/* Final Spacer to maintain end padding */}
                 <div class="flex-shrink-0 w-[7%]" />
             </div>
-
-            {/* Custom Navigation Helper */}
             <div class="absolute top-1/2 -translate-y-1/2 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none hidden lg:block">
                 <span class="text-[9px] font-black vertical-text tracking-[1em] text-white/20 uppercase">Discover Records</span>
             </div>
@@ -176,15 +198,20 @@ const specializations = [
 </Layout>
 
 <style is:global>
-    .no-scrollbar::-webkit-scrollbar {
-        display: none;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+
+    @keyframes marquee-slow {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
     }
-    .no-scrollbar {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
+    .animate-marquee-slow {
+        display: flex;
+        width: max-content;
+        animation: marquee-slow 60s linear infinite;
     }
-    .vertical-text {
-        writing-mode: vertical-rl;
-        transform: rotate(180deg);
+    .animate-marquee-slow:hover {
+        animation-play-state: paused;
     }
 </style>
