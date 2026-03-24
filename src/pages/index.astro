@@ -36,19 +36,19 @@ const techLogos = [
 		</div>
 	</section>
 
-	<!-- SECTION 2: IDENTITY -->
-	<section id="about" class="relative min-h-screen lg:h-[180vh] bg-black z-30 shadow-2xl">
-		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
-			<div class="grid lg:grid-cols-5 gap-16 lg:gap-32 items-start mb-12">
+	<!-- SECTION 2: IDENTITY - THE PREMIUM INTEGRATED VIEW -->
+	<section id="about" class="relative min-h-screen lg:h-[150vh] bg-black z-30 shadow-2xl flex flex-col justify-center overflow-hidden">
+		<div class="lg:sticky lg:top-0 h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
+			<div class="grid lg:grid-cols-5 gap-16 lg:gap-32 items-start mb-20 lg:mb-24">
 				<div class="lg:col-span-3">
-					<h2 class="text-white text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase mb-12">The Identity</h2>
+					<h2 class="text-white text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase mb-12 border-l-8 border-white pl-8 lg:pl-12">The Identity</h2>
 					<p class="text-justify text-[1.1em] lg:text-[1.15em] tracking-[0.05em] leading-[2.2] text-white/40 font-body italic mb-16 max-w-2xl">
-						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction. I specialize in building sovereign systems that empower innovation through security, intelligence, and scalable engineering."
+						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction. I specialize in building sovereign systems that empower innovation through security and intelligence."
 					</p>
                     <a href="/about" class="inline-block border-b border-white/30 pb-3 text-[14px] lg:text-[15px] text-white/60 font-condensed tracking-[0.4em] hover:text-white transition-all uppercase font-bold">Explore Biography →</a>
 				</div>
 				<div class="lg:col-span-2 lg:pt-12">
-					<h3 class="font-display text-[20px] lg:text-[24px] tracking-[0.3em] text-white pb-6 border-b border-white/10 uppercase mb-12">System Expertise</h3>
+					<h3 class="font-display text-[20px] lg:text-[24px] tracking-[0.3em] text-white pb-6 border-b border-white/10 uppercase mb-12 font-bold">System Expertise</h3>
 					<div class="space-y-10">
 						{[ 
                             {n: "Cloud Architecture", v: "85%"}, 
@@ -65,18 +65,18 @@ const techLogos = [
 				</div>
 			</div>
 
-            {/* INTEGRATED PREMIUM TECH BADGES - CLEAN NO TEXT VERSION */}
-            <div class="relative w-full overflow-hidden group/marquee mt-4">
-                {/* Edge Fading Effect */}
-                <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black z-10 pointer-events-none w-full"></div>
-                
-                <div class="flex animate-marquee-fast items-center gap-4 whitespace-nowrap">
+            {/* HIGH-QUALITY COMPACT TECH MARQUEE (The Exact Same interactive feel as Project Page) */}
+            <div class="relative w-full overflow-hidden border-t border-white/10 pt-16 group/marquee">
+                <div class="mb-8 flex items-center gap-4">
+                    <span class="text-[10px] font-black tracking-[0.5em] text-white/20 uppercase whitespace-nowrap font-condensed">Operational Stack</span>
+                    <div class="h-px bg-white/10 w-full"></div>
+                </div>
+                <div class="flex animate-marquee-fast items-center gap-6 whitespace-nowrap">
                     {[...techLogos, ...techLogos].map((logo) => (
-                        <div class="group/badge flex items-center gap-4 px-6 py-4 bg-white/[0.03] border border-white/5 rounded-[2rem] hover:bg-white/[0.07] hover:border-white/20 transition-all duration-500 cursor-default min-w-[200px]">
-                            <img src={logo.icon} alt={logo.name} class="h-8 w-auto drop-shadow-[0_0_20px_rgba(255,255,255,0.15)] group-hover/badge:scale-110 transition-transform duration-500" />
+                        <div class="group/badge flex items-center gap-4 px-6 py-3 bg-white/[0.03] border border-white/5 rounded-xl hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500 cursor-default">
+                            <img src={logo.icon} alt={logo.name} class="h-7 w-auto drop-shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover/badge:scale-110 transition-transform duration-500" />
                             <div class="flex flex-col border-l border-white/10 pl-4">
-                                <span class="text-[10px] font-display font-black tracking-[0.1em] text-white uppercase leading-none mb-1">{logo.name}</span>
-                                <span class="text-[8px] font-condensed tracking-[0.3em] text-white/20 uppercase group-hover/badge:text-primary transition-colors leading-none">Integration Active</span>
+                                <span class="text-[10px] font-display font-black tracking-[0.1em] text-white uppercase leading-none">{logo.name}</span>
                             </div>
                         </div>
                     ))}
@@ -148,7 +148,7 @@ const techLogos = [
 				))}
 			</div>
             <div class="text-center">
-                <a href="/project" class="inline-block border border-white/20 text-white px-16 py-5 font-condensed tracking-[0.5em] hover:bg-white hover:text-black transition-all uppercase shadow-xl font-bold">Access Full Portfolio</a>
+                <a href="/project" class="inline-block border border-white/20 text-white px-16 py-5 font-condensed tracking-[0.5em] hover:bg-white hover:text-black transition-all uppercase font-bold">Access Full Portfolio</a>
             </div>
 		</div>
 	</section>
