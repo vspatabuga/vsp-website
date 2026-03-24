@@ -36,20 +36,20 @@ const techLogos = [
 		</div>
 	</section>
 
-	<!-- SECTION 2: IDENTITY - Compact & Integrated -->
-	<section id="about" class="relative min-h-screen lg:h-screen bg-black z-30 shadow-2xl flex flex-col justify-center">
-		<div class="w-full px-[10%] py-20 lg:py-0">
-			<div class="grid lg:grid-cols-5 gap-12 lg:gap-24 items-start mb-16 lg:mb-20">
+	<!-- SECTION 2: IDENTITY - THE PREMIUM INTEGRATED VIEW -->
+	<section id="about" class="relative min-h-screen lg:h-[150vh] bg-black z-30 shadow-2xl flex flex-col justify-center overflow-hidden">
+		<div class="lg:sticky lg:top-0 h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
+			<div class="grid lg:grid-cols-5 gap-16 lg:gap-32 items-start mb-20 lg:mb-24">
 				<div class="lg:col-span-3">
-					<h2 class="text-white text-[32px] lg:text-[45px] tracking-[0.25em] font-display uppercase mb-8 border-l-4 border-white pl-8">The Identity</h2>
-					<p class="text-justify text-[1em] lg:text-[1.05em] tracking-[0.05em] leading-[2] text-white/40 font-body italic mb-10 max-w-xl">
-						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction. I specialize in building sovereign systems."
+					<h2 class="text-white text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase mb-12 border-l-8 border-white pl-8 lg:pl-12">The Identity</h2>
+					<p class="text-justify text-[1.1em] lg:text-[1.15em] tracking-[0.05em] leading-[2.2] text-white/40 font-body italic mb-16 max-w-2xl">
+						"My mission is to architect resilient digital ecosystems that bridge the gap between complex infrastructure and seamless human interaction. I specialize in building sovereign systems that empower innovation through security and intelligence."
 					</p>
-                    <a href="/about" class="inline-block border-b border-white/30 pb-2 text-[12px] text-white/60 font-condensed tracking-[0.4em] hover:text-white transition-all uppercase font-bold">Explore Biography →</a>
+                    <a href="/about" class="inline-block border-b border-white/30 pb-3 text-[14px] lg:text-[15px] text-white/60 font-condensed tracking-[0.4em] hover:text-white transition-all uppercase font-bold">Explore Biography →</a>
 				</div>
-				<div class="lg:col-span-2">
-					<h3 class="font-display text-[16px] tracking-[0.3em] text-white pb-4 border-b border-white/10 uppercase mb-8">System Expertise</h3>
-					<div class="space-y-6">
+				<div class="lg:col-span-2 lg:pt-12">
+					<h3 class="font-display text-[20px] lg:text-[24px] tracking-[0.3em] text-white pb-6 border-b border-white/10 uppercase mb-12 font-bold">System Expertise</h3>
+					<div class="space-y-10">
 						{[ 
                             {n: "Cloud Architecture", v: "85%"}, 
                             {n: "Zero Trust Mesh", v: "90%"}, 
@@ -57,7 +57,7 @@ const techLogos = [
                             {n: "System Design", v: "80%"} 
                         ].map(s => (
 							<div class="group">
-								<div class="flex justify-between mb-2 text-[11px] tracking-[0.3em] font-condensed uppercase font-bold"><span class="text-white/30 group-hover:text-white transition-colors">{s.n}</span><span class="text-white">{s.v}</span></div>
+								<div class="flex justify-between mb-3 text-[12px] lg:text-[13px] tracking-[0.3em] font-condensed uppercase font-bold"><span class="text-white/30 group-hover:text-white transition-colors">{s.n}</span><span class="text-white">{s.v}</span></div>
 								<div class="w-full h-[1px] bg-white/10 overflow-hidden"><div class="h-full bg-white transition-all duration-1000 ease-out" style={`width: ${s.v}`}></div></div>
 							</div>
 						))}
@@ -65,14 +65,19 @@ const techLogos = [
 				</div>
 			</div>
 
-            {/* INTEGRATED COMPACT TECH BADGES */}
-            <div class="pt-12 border-t border-white/10">
-                <p class="text-[9px] font-black tracking-[0.5em] text-white/20 uppercase mb-8">Core Architectural Stack</p>
-                <div class="flex flex-wrap gap-8 lg:gap-12 items-center opacity-40 hover:opacity-100 transition-opacity duration-700">
-                    {techLogos.map(logo => (
-                        <div class="group flex items-center gap-3">
-                            <img src={logo.icon} alt={logo.name} class="h-6 w-auto grayscale group-hover:grayscale-0 transition-all duration-500 hover:scale-110" />
-                            <span class="text-[10px] font-condensed font-bold tracking-widest text-white/30 group-hover:text-white transition-colors hidden lg:block uppercase">{logo.name}</span>
+            {/* HIGH-QUALITY COMPACT TECH MARQUEE (The Exact Same interactive feel as Project Page) */}
+            <div class="relative w-full overflow-hidden border-t border-white/10 pt-16 group/marquee">
+                <div class="mb-8 flex items-center gap-4">
+                    <span class="text-[10px] font-black tracking-[0.5em] text-white/20 uppercase whitespace-nowrap font-condensed">Operational Stack</span>
+                    <div class="h-px bg-white/10 w-full"></div>
+                </div>
+                <div class="flex animate-marquee-fast items-center gap-6 whitespace-nowrap">
+                    {[...techLogos, ...techLogos].map((logo) => (
+                        <div class="group/badge flex items-center gap-4 px-6 py-3 bg-white/[0.03] border border-white/5 rounded-xl hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500 cursor-default">
+                            <img src={logo.icon} alt={logo.name} class="h-7 w-auto drop-shadow-[0_0_10px_rgba(255,255,255,0.1)] group-hover/badge:scale-110 transition-transform duration-500" />
+                            <div class="flex flex-col border-l border-white/10 pl-4">
+                                <span class="text-[10px] font-display font-black tracking-[0.1em] text-white uppercase leading-none">{logo.name}</span>
+                            </div>
                         </div>
                     ))}
                 </div>
@@ -81,8 +86,8 @@ const techLogos = [
 	</section>
 
 	<!-- SECTION 3: INSIGHTS -->
-	<section id="blog" class="relative min-h-screen lg:min-h-screen bg-white z-30 shadow-inner py-32">
-		<div class="w-full flex flex-col justify-center px-[10%]">
+	<section id="blog" class="relative min-h-screen lg:h-[200vh] bg-white z-30 shadow-inner">
+		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center px-[10%] py-32 lg:py-0">
 			<div class="mb-16 lg:mb-20 flex flex-col lg:flex-row justify-between lg:items-end border-b border-gray-100 pb-8">
 				<div>
                     <h2 class="text-black text-[40px] lg:text-[55px] tracking-[0.25em] font-display uppercase">The Insights</h2>
@@ -123,10 +128,10 @@ const techLogos = [
 	</section>
 
 	<!-- SECTION 4: ARCHIVE -->
-	<section id="project" class="relative min-h-screen lg:h-screen bg-black z-40 flex flex-col justify-center">
-		<div class="w-full px-[10%]">
-			<h2 class="text-white text-[40px] lg:text-[60px] tracking-[0.45em] font-display uppercase mb-12 lg:mb-16 text-center">The Archive</h2>
-			<div class="grid lg:grid-cols-3 gap-6 lg:gap-4 w-full mb-16 lg:mb-20 max-w-7xl mx-auto">
+	<section id="project" class="relative min-h-screen lg:h-[220vh] bg-black z-40 shadow-2xl">
+		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center items-center px-[10%] py-32 lg:py-0">
+			<h2 class="text-white text-[40px] lg:text-[60px] tracking-[0.45em] font-display uppercase mb-16 lg:mb-20 text-center">The Archive</h2>
+			<div class="grid lg:grid-cols-3 gap-6 lg:gap-4 w-full mb-20 lg:mb-32 max-w-7xl mx-auto">
 				{[ 
                     { n: "PES Cortex Engine", s: "LLM / Automation", i: "01" },
                     { n: "Black-Pearl Terminal", s: "OS Optimization", i: "02" },
@@ -149,13 +154,15 @@ const techLogos = [
 	</section>
 
 	<!-- SECTION 5: JOURNEY -->
-	<section id="journey" class="relative min-h-screen lg:h-screen bg-white z-50 flex flex-col justify-center">
-		<div class="w-full px-[10%] text-center">
-            <h2 class="text-black text-[45px] lg:text-[65px] tracking-[0.4em] font-display uppercase mb-16">The Journey</h2>
-            <div class="border-l-4 lg:border-l-8 border-black pl-8 lg:pl-16 py-8 mb-20 bg-gray-50 shadow-sm mx-auto max-w-5xl">
-                <p class="text-justify text-black/70 text-xl lg:text-2xl leading-relaxed font-display uppercase tracking-[0.1em]">"An ongoing technical evolution. Recording every milestone in the creation of a private, intelligent, and sovereign ecosystem."</p>
+	<section id="journey" class="relative min-h-screen lg:h-[150vh] bg-white z-50">
+		<div class="lg:sticky lg:top-0 min-h-screen w-full flex flex-col justify-center items-center px-[10%] py-32 lg:py-0">
+			<div class="text-center max-w-5xl">
+                <h2 class="text-black text-[45px] lg:text-[65px] tracking-[0.4em] font-display uppercase mb-16">The Journey</h2>
+                <div class="border-l-4 lg:border-l-8 border-black pl-8 lg:pl-16 py-8 mb-20 bg-gray-50 shadow-sm mx-auto">
+                    <p class="text-justify text-black/70 text-xl lg:text-2xl leading-relaxed font-display uppercase tracking-[0.1em]">"An ongoing technical evolution. Recording every milestone in the creation of a private, intelligent, and sovereign ecosystem."</p>
+                </div>
+                <a href="/journey" class="inline-block bg-black text-white px-16 py-5 font-condensed tracking-[0.5em] hover:bg-secondary transition-all uppercase shadow-xl font-bold">Explore Chronicles</a>
             </div>
-            <a href="/journey" class="inline-block bg-black text-white px-16 py-5 font-condensed tracking-[0.5em] hover:bg-secondary transition-all uppercase shadow-xl font-bold">Explore Chronicles</a>
 		</div>
 	</section>
 
@@ -184,3 +191,18 @@ const techLogos = [
 		<p class="text-[11px] text-white/10 tracking-[0.5em] font-condensed uppercase font-bold">&copy; 2026 VSP ECOSYSTEM. ALL RIGHTS RESERVED.</p>
 	</footer>
 </Layout>
+
+<style is:global>
+    @keyframes marquee-fast {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-fast {
+        display: flex;
+        width: max-content;
+        animation: marquee-fast 30s linear infinite;
+    }
+    .animate-marquee-fast:hover {
+        animation-play-state: paused;
+    }
+</style>
