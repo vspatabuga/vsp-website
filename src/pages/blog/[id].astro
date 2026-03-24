@@ -32,103 +32,103 @@ const readTime = Math.ceil(post.body ? post.body.split(' ').length / 200 : 2);
 ---
 
 <Layout title={`${post.data.title} | VS PATABUGA`}>
-    {/* Reading Progress Bar - Top of screen */}
-    <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-black z-[2000] w-0 transition-all duration-100"></div>
+    {/* Reading Progress Bar - Using Primary Accent Color */}
+    <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-primary z-[2000] w-0 transition-all duration-100 shadow-sm"></div>
 
     <Navigation />
 
-    <main class="bg-white min-h-screen pt-32 lg:pt-48 pb-32">
+    <main class="min-h-screen pt-32 lg:pt-48 pb-32">
         <div class="px-[7%]">
             
-            {/* 1. CINEMATIC HEADER - Wide Span */}
+            {/* CINEMATIC HEADER */}
             <header class="max-w-5xl mb-16 lg:mb-24">
-                <nav class="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-gray-300 mb-8 font-condensed">
-                    <a href="/blog" class="hover:text-black transition-colors">Insights</a>
+                <nav class="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.4em] text-nav-gray mb-8 font-condensed">
+                    <a href="/blog" class="hover:text-primary transition-colors">Insights</a>
                     <span class="w-1 h-1 bg-gray-200 rounded-full"></span>
-                    <span class="text-black">{post.data.category}</span>
+                    <span class="text-primary">{post.data.category}</span>
                 </nav>
                 
-                <h1 class="text-4xl md:text-6xl lg:text-8xl font-display uppercase tracking-tight text-black leading-[0.9] mb-12">
+                <h1 class="text-4xl md:text-6xl lg:text-8xl font-display uppercase tracking-tight text-secondary leading-[0.9] mb-12">
                     {post.data.title}
                 </h1>
 
-                <p class="text-xl md:text-3xl font-body text-gray-400 leading-relaxed mb-12 italic border-l-8 border-gray-100 pl-10 max-w-4xl">
+                <p class="text-xl md:text-3xl font-body text-text-soft leading-relaxed mb-12 italic border-l-8 border-primary/20 pl-10 max-w-4xl">
                     "{post.data.description}"
                 </p>
             </header>
 
-            {/* 2. HERO VISUAL - Wide Aspect */}
+            {/* HERO VISUAL */}
             {post.data.heroImage && (
-                <div class="aspect-[21/9] rounded-sm overflow-hidden shadow-2xl mb-24 bg-black relative group">
+                <div class="aspect-[21/9] rounded-sm overflow-hidden shadow-2xl mb-24 bg-secondary relative group border border-gray-100">
                     <img 
                         src={post.data.heroImage} 
                         alt={post.data.title} 
-                        class="w-full h-full object-cover grayscale opacity-50 group-hover:scale-105 group-hover:opacity-70 transition-all duration-1000"
+                        class="w-full h-full object-cover grayscale opacity-40 group-hover:scale-105 group-hover:opacity-60 transition-all duration-1000"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-secondary/40 to-transparent"></div>
                 </div>
             )}
 
             <div class="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
                 
-                {/* 3. MAIN ARTICLE BODY - Expanded Column */}
+                {/* MAIN ARTICLE BODY */}
                 <article class="lg:col-span-8 max-w-none">
                     <div class="prose prose-lg md:prose-xl prose-slate max-w-none 
-                        prose-headings:font-display prose-headings:uppercase prose-headings:tracking-widest prose-headings:text-black
-                        prose-p:font-body prose-p:text-gray-600 prose-p:leading-[2.2] prose-p:text-justify
-                        prose-strong:text-black prose-strong:font-black
-                        prose-blockquote:border-l-4 prose-blockquote:border-black prose-blockquote:italic prose-blockquote:text-gray-400 prose-blockquote:py-2 prose-blockquote:px-10
-                        prose-a:text-black prose-a:underline prose-a:decoration-gray-200 hover:prose-a:decoration-black transition-all">
+                        prose-headings:font-display prose-headings:uppercase prose-headings:tracking-widest prose-headings:text-secondary
+                        prose-p:font-body prose-p:text-text-main prose-p:leading-[2] prose-p:text-justify
+                        prose-strong:text-secondary prose-strong:font-black
+                        prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:italic prose-blockquote:text-text-soft prose-blockquote:py-2 prose-blockquote:px-10 prose-blockquote:bg-gray-50
+                        prose-a:text-primary prose-a:underline prose-a:decoration-primary/20 hover:prose-a:decoration-primary transition-all">
                         <Content />
                     </div>
 
-                    {/* Post-Content Footer */}
+                    {/* Tags */}
                     <div class="mt-20 pt-12 border-t border-gray-100 flex flex-wrap gap-3">
                         {post.data.tags?.map(tag => (
-                            <span class="px-4 py-1.5 bg-gray-50 text-gray-400 text-[10px] font-bold uppercase tracking-widest rounded-sm border border-gray-100 hover:bg-black hover:text-white transition-all cursor-pointer font-condensed">#{tag}</span>
+                            <span class="px-4 py-1.5 bg-white text-text-soft text-[10px] font-bold uppercase tracking-widest rounded-sm border border-gray-100 hover:bg-primary hover:text-white hover:border-primary transition-all cursor-pointer font-condensed">#{tag}</span>
                         ))}
                     </div>
                 </article>
 
-                {/* 4. UNIFIED SIDEBAR - Strategic Placement */}
+                {/* UNIFIED SIDEBAR */}
                 <aside class="lg:col-span-4 space-y-16 sticky top-32">
                     {/* Metadata Card */}
-                    <div class="border-l-4 border-black pl-8 py-2">
+                    <div class="border-l-4 border-primary pl-8 py-2">
                         <div class="space-y-8 font-condensed">
                             <div>
-                                <p class="text-[9px] font-black text-gray-300 uppercase tracking-[0.3em] mb-2">Architect</p>
-                                <p class="text-sm font-bold text-black uppercase tracking-widest">{post.data.author}</p>
+                                <p class="text-[9px] font-black text-nav-gray uppercase tracking-[0.3em] mb-2">Architect</p>
+                                <p class="text-sm font-bold text-secondary uppercase tracking-widest">{post.data.author}</p>
                             </div>
                             <div>
-                                <p class="text-[9px] font-black text-gray-300 uppercase tracking-[0.3em] mb-2">Release</p>
-                                <p class="text-sm font-bold text-black uppercase tracking-widest">{formattedDate}</p>
+                                <p class="text-[9px] font-black text-nav-gray uppercase tracking-[0.3em] mb-2">Release</p>
+                                <p class="text-sm font-bold text-secondary uppercase tracking-widest">{formattedDate}</p>
                             </div>
                             <div>
-                                <p class="text-[9px] font-black text-gray-300 uppercase tracking-[0.3em] mb-2">Metric</p>
-                                <p class="text-sm font-bold text-black uppercase tracking-widest">{readTime} MIN READ</p>
+                                <p class="text-[9px] font-black text-nav-gray uppercase tracking-[0.3em] mb-2">Metric</p>
+                                <p class="text-sm font-bold text-secondary uppercase tracking-widest">{readTime} MIN READ</p>
                             </div>
                         </div>
                     </div>
 
                     {/* Related Records Widget */}
-                    <div class="bg-gray-50 p-8 rounded-sm">
-                        <h3 class="text-[10px] font-black tracking-[0.4em] uppercase mb-10 border-b border-gray-200 pb-4 font-condensed text-gray-400">Related Insights</h3>
+                    <div class="bg-gray-50/50 p-8 rounded-sm border border-gray-100">
+                        <h3 class="text-[10px] font-black tracking-[0.4em] uppercase mb-10 border-b border-gray-200 pb-4 font-condensed text-nav-gray">Related Insights</h3>
                         <div class="space-y-10">
                             {otherPosts.map(p => (
                                 <a href={`/blog/${p.id}`} class="group block space-y-4">
-                                    <h4 class="text-[13px] font-display uppercase tracking-widest leading-tight text-black group-hover:text-gray-400 transition-colors border-b border-transparent group-hover:border-gray-200 pb-2 inline-block">{p.data.title}</h4>
-                                    <p class="text-[10px] font-condensed tracking-widest text-gray-400 uppercase">{p.data.category}</p>
+                                    <h4 class="text-[13px] font-display uppercase tracking-widest leading-tight text-secondary group-hover:text-primary transition-colors border-b border-transparent group-hover:border-primary/20 pb-2 inline-block">{p.data.title}</h4>
+                                    <p class="text-[10px] font-condensed tracking-widest text-nav-gray uppercase">{p.data.category}</p>
                                 </a>
                             ))}
                         </div>
                     </div>
 
                     {/* Quick Subscribe */}
-                    <div class="bg-black p-10 text-white rounded-sm shadow-2xl relative overflow-hidden">
+                    <div class="bg-secondary p-10 text-white rounded-sm shadow-2xl relative overflow-hidden">
                         <h4 class="text-sm font-display tracking-widest mb-4 uppercase">Direct Dispatch</h4>
                         <p class="text-white/40 text-[10px] tracking-widest leading-loose mb-8 font-condensed uppercase">Receive architectural records directly.</p>
                         <input type="email" placeholder="ADDRESS@ENV.IO" class="w-full bg-white/5 border border-white/10 px-4 py-3 text-[10px] tracking-widest text-white mb-4 outline-none focus:border-white/40 transition-colors font-condensed" />
-                        <button class="w-full bg-white text-black font-black text-[10px] tracking-[0.3em] py-4 uppercase hover:bg-gray-200 transition-colors">Subscribe</button>
+                        <button class="w-full bg-white text-secondary font-black text-[10px] tracking-[0.3em] py-4 uppercase hover:bg-primary hover:text-white transition-colors">Subscribe</button>
                     </div>
                 </aside>
 
@@ -136,13 +136,13 @@ const readTime = Math.ceil(post.body ? post.body.split(' ').length / 200 : 2);
 
             {/* Bottom Nav */}
             <div class="mt-32 pt-20 border-t border-gray-100 flex justify-between items-center font-condensed">
-                <a href="/blog" class="text-[11px] font-black uppercase tracking-[0.5em] text-gray-300 hover:text-black transition-colors">← Archive</a>
-                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[11px] font-black uppercase tracking-[0.5em] text-black border-b-2 border-black pb-1 hover:text-gray-400 transition-all">Top ↑</button>
+                <a href="/blog" class="text-[11px] font-black uppercase tracking-[0.5em] text-nav-gray hover:text-primary transition-colors">← Archive</a>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-[11px] font-black uppercase tracking-[0.5em] text-secondary border-b-2 border-primary pb-1 hover:text-primary hover:border-primary transition-all">Top ↑</button>
             </div>
         </div>
     </main>
 
-    <footer class="bg-black text-white py-32 border-t border-white/5">
+    <footer class="bg-secondary text-white py-32 border-t border-white/5">
         <div class="container mx-auto px-[7%] text-center">
             <img src="/images/vsp-logo-white.png" class="h-10 mx-auto mb-12 opacity-20" />
             <p class="text-[10px] font-condensed tracking-[0.5em] text-white/10 uppercase">© 2026 VS PATABUGA • SYSTEM ARCHITECT • ALL RIGHTS RESERVED.</p>

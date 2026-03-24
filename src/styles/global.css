@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
+  /* Colors - Optimized for UX Comfort */
   --color-primary: #9D7474;
   --color-secondary: #282828;
-  --color-bg-gray: #F2F1F3;
-  --color-text-dark: #212529;
+  --color-bg-paper: #FAFAFA; /* Soft white for readability */
+  --color-text-main: #1A1A1A; /* Deep charcoal for clarity */
+  --color-text-soft: #666666;
   --color-nav-gray: #747474;
 
   /* Fonts */
@@ -38,7 +39,9 @@
 
 body {
   font-family: var(--font-body);
-  @apply m-0 p-0 no-underline;
+  background-color: var(--color-bg-paper);
+  color: var(--color-text-main);
+  @apply m-0 p-0 no-underline antialiased;
 }
 
 /* Maintain original background attachment for parallax */
@@ -49,6 +52,11 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
 }
+
+/* Typography Refinement */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-condensed { font-family: var(--font-condensed); }
 
 /* Scroll Reveal Animations */
 .reveal {
@@ -62,7 +70,6 @@ body {
   transform: translateY(0);
 }
 
-/* Legacy Utilities preserved for layout accuracy */
+/* Global Utilities */
 .marginutama { margin-right: 7%; margin-left: 7%; padding-left: 15px; padding-right: 15px; }
 .paddingutama { padding-left: 15px; padding-right: 15px; }
-.clear-both { clear: both; }
