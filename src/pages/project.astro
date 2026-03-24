@@ -67,13 +67,13 @@ const specializations = [
     <main class="min-h-screen pt-32 lg:pt-40 pb-20 bg-black text-white overflow-hidden">
         <div class="px-[7%]">
             
-            {/* COMPACT BOLD HEADER */}
+            {/* HEADER */}
             <header class="mb-16 lg:mb-24 flex flex-col md:flex-row justify-between items-end gap-12 border-b border-white/20 pb-12">
                 <div class="max-w-3xl">
                     <h1 class="text-white text-[10vw] lg:text-[100px] tracking-[-0.05em] font-display uppercase leading-[0.8] mb-6">
                         THE ARCHIVE
                     </h1>
-                    <p class="text-white/40 font-body tracking-[0.2em] uppercase text-[10px] lg:text-[12px] font-black leading-loose">
+                    <p class="text-white/40 font-body tracking-[0.2em] uppercase text-[11px] lg:text-[12px] font-black leading-loose">
                         Engineering prototypes and architectural milestones.
                     </p>
                 </div>
@@ -86,7 +86,7 @@ const specializations = [
                 </div>
             </header>
 
-            {/* VSPATABUGA IDENTITY SECTION */}
+            {/* IDENTITY SECTION */}
             <section class="mb-24 lg:mb-32">
                 <div class="grid lg:grid-cols-12 gap-12 items-start">
                     <div class="lg:col-span-4">
@@ -100,7 +100,7 @@ const specializations = [
                     <div class="lg:col-span-8 grid md:grid-cols-3 gap-8">
                         {specializations.map(spec => (
                             <div class="p-8 border border-white/5 bg-white/[0.02] hover:bg-white/5 transition-all duration-500 group">
-                                <h3 class="text-[11px] font-black tracking-[0.3em] uppercase text-white mb-4 group-hover:text-primary transition-colors">{spec.title}</h3>
+                                <h3 class="text-[11px] font-black tracking-[0.3em] uppercase text-white mb-4 group-hover:text-primary transition-colors font-condensed">{spec.title}</h3>
                                 <p class="text-white/30 text-[10px] tracking-widest leading-loose font-condensed uppercase">{spec.desc}</p>
                             </div>
                         ))}
@@ -109,61 +109,59 @@ const specializations = [
             </section>
         </div>
 
-        {/* HORIZONTAL SNAP SLIDER */}
+        {/* COMPACT HORIZONTAL SLIDER */}
         <div class="relative group">
             <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing pb-20">
-                <div class="flex-shrink-0 w-[7%]" /> {/* Initial Padding Spacer */}
+                <div class="flex-shrink-0 w-[7%]" /> 
                 
                 {projects.map((project) => (
-                    <div class="flex-shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] snap-center px-4">
-                        <a href={project.url} target="_blank" class="block group/card relative aspect-[4/5] md:aspect-square bg-black border border-white/10 overflow-hidden transition-all duration-700 hover:border-white/40">
-                            {/* Pure Monochrome Aesthetic */}
+                    <div class="flex-shrink-0 w-[85vw] md:w-[45vw] lg:w-[32vw] snap-start px-3">
+                        <a href={project.url} target="_blank" class="block group/card relative aspect-[3/4] md:aspect-[4/5] bg-black border border-white/10 overflow-hidden transition-all duration-700 hover:border-white/40">
                             <div class="absolute inset-0 bg-white/5 opacity-0 group-hover/card:opacity-10 transition-opacity duration-1000"></div>
                             
-                            <div class="h-full flex flex-col justify-between p-10 md:p-16 relative z-10">
+                            <div class="h-full flex flex-col justify-between p-8 md:p-12 relative z-10">
                                 <div class="flex justify-between items-start">
-                                    <span class="text-[10px] font-black tracking-[0.5em] text-white/30 uppercase">{project.category}</span>
-                                    <span class="font-display text-4xl lg:text-6xl text-white/10 group-hover/card:text-white transition-colors duration-700">{project.id}</span>
+                                    <span class="text-[9px] font-black tracking-[0.5em] text-white/30 uppercase font-condensed">{project.category}</span>
+                                    <span class="font-display text-3xl lg:text-5xl text-white/10 group-hover/card:text-white transition-colors duration-700">{project.id}</span>
                                 </div>
 
-                                <div class="space-y-8">
-                                    <h2 class="text-3xl lg:text-5xl font-display tracking-tight text-white uppercase leading-[0.95]">
+                                <div class="space-y-6">
+                                    <h2 class="text-2xl lg:text-3xl font-display tracking-tight text-white uppercase leading-[1.1]">
                                         {project.name}
                                     </h2>
-                                    <p class="text-white/40 text-xs md:text-sm font-body leading-relaxed max-w-md italic opacity-0 group-hover/card:opacity-100 transition-all duration-700 translate-y-4 group-hover/card:translate-y-0">
+                                    <p class="text-white/40 text-[11px] font-body leading-relaxed line-clamp-3 italic opacity-0 group-hover/card:opacity-100 transition-all duration-700 translate-y-4 group-hover/card:translate-y-0">
                                         "{project.description}"
                                     </p>
                                     
-                                    <div class="flex flex-wrap gap-2 pt-4">
+                                    <div class="flex flex-wrap gap-2 pt-2">
                                         {project.stack.map(s => (
-                                            <span class="px-4 py-1.5 bg-white text-black text-[9px] font-black uppercase tracking-widest">{s}</span>
+                                            <span class="px-3 py-1 bg-white text-black text-[8px] font-black uppercase tracking-widest rounded-sm">{s}</span>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div class="pt-10">
-                                    <span class="text-[10px] font-bold tracking-[0.4em] border-b border-white pb-2 hover:text-white/60 hover:border-white/60 transition-all uppercase">Source Repository →</span>
+                                <div class="pt-8">
+                                    <span class="text-[9px] font-bold tracking-[0.4em] border-b border-white pb-1.5 hover:text-white/60 hover:border-white/60 transition-all uppercase font-condensed">Access Repository</span>
                                 </div>
                             </div>
 
-                            {/* Background Texture Overlay */}
-                            <div class="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                            <div class="absolute inset-0 pointer-events-none opacity-10 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                         </a>
                     </div>
                 ))}
 
-                <div class="flex-shrink-0 w-[7%]" /> {/* End Padding Spacer */}
+                <div class="flex-shrink-0 w-[7%]" />
             </div>
 
             {/* Custom Navigation Helper */}
-            <div class="absolute top-1/2 -translate-y-1/2 left-4 md:left-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-                <span class="text-[10px] font-black vertical-text tracking-[1em] text-white/20 uppercase">Drag or Scroll</span>
+            <div class="absolute top-1/2 -translate-y-1/2 left-4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                <span class="text-[9px] font-black vertical-text tracking-[1em] text-white/10 uppercase">Discover Records</span>
             </div>
         </div>
 
-        <div class="px-[7%] mt-10">
-            <div class="h-px bg-white/10 w-full relative">
-                <div class="absolute left-0 top-0 h-px bg-white w-1/4 animate-pulse"></div>
+        <div class="px-[7%] mt-4">
+            <div class="h-[1px] bg-white/5 w-full relative">
+                <div class="absolute left-0 top-0 h-[1px] bg-white/20 w-1/6"></div>
             </div>
         </div>
     </main>
