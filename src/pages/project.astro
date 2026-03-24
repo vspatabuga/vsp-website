@@ -2,12 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 
-// Project Data - Based on Github Audit
 const projects = [
     {
         id: "01",
         name: "AI Governance Orchestrator",
-        slug: "ai-governance-orchestrator",
         description: "Operational Engine for Managing and Auditing Private AI Agents with OpenClaw and Arize Phoenix.",
         stack: ["Python", "Docker", "Shell"],
         category: "AI ENGINEERING",
@@ -16,7 +14,6 @@ const projects = [
     {
         id: "02",
         name: "Sovereign Cloud Fabric",
-        slug: "sovereign-cloud-fabric",
         description: "Multi-Cloud Infrastructure Orchestration using Terraform for Sovereign Digital Environments.",
         stack: ["Terraform", "Shell", "OCI"],
         category: "INFRASTRUCTURE",
@@ -25,7 +22,6 @@ const projects = [
     {
         id: "03",
         name: "Zero-Trust Mesh Network",
-        slug: "zero-trust-network",
         description: "Identity-Centric Zero-Trust Network Architecture using Tailscale, WireGuard, and Cloudflare.",
         stack: ["WireGuard", "Cloudflare", "Tailscale"],
         category: "SECURITY / NETWORKING",
@@ -34,7 +30,6 @@ const projects = [
     {
         id: "04",
         name: "Decentralized Voting dApp",
-        slug: "evote-blockchain-dapps",
         description: "Decentralized Voting Application using Ethereum Smart Contracts for secure and immutable elections.",
         stack: ["Solidity", "JavaScript", "Ethereum"],
         category: "BLOCKCHAIN",
@@ -43,7 +38,6 @@ const projects = [
     {
         id: "05",
         name: "Kalpataru Backend",
-        slug: "kalpataru-backend-configuration",
         description: "Sovereign Backend Configuration for KALPATARU Waste Management System and Circular Economy.",
         stack: ["Node.js", "Docker", "Sovereign Config"],
         category: "BACKEND ARCHITECTURE",
@@ -55,75 +49,107 @@ const projects = [
 <Layout title="THE ARCHIVE | VS PATABUGA">
     <Navigation />
 
-    <main class="min-h-screen pt-32 lg:pt-40 pb-32 bg-secondary text-white">
-        <div class="container mx-auto px-[7%]">
+    <main class="min-h-screen pt-32 lg:pt-40 pb-20 bg-black text-white overflow-hidden">
+        <div class="px-[7%]">
             
-            {/* PROJECT HEADER */}
-            <header class="mb-24 border-b border-white/10 pb-16">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-12">
-                    <div class="max-w-4xl">
-                        <h1 class="text-white text-[12vw] lg:text-[110px] tracking-[-0.06em] font-display uppercase leading-[0.8] mb-8">
-                            THE ARCHIVE
-                        </h1>
-                        <p class="text-white/40 font-body tracking-[0.3em] uppercase text-[11px] lg:text-[13px] max-w-2xl leading-loose">
-                            A curated gallery of system architectures, security protocols, and engineering prototypes. Every repository represents a milestone in digital sovereignty.
-                        </p>
-                    </div>
-                    <div class="border-l-4 border-primary pl-8 py-2">
-                        <p class="text-white/20 text-[10px] font-black uppercase tracking-widest mb-2 font-condensed">Repository Status</p>
-                        <p class="text-2xl font-display font-black uppercase tracking-tighter">Live & Open Source</p>
+            {/* COMPACT BOLD HEADER */}
+            <header class="mb-16 lg:mb-24 flex flex-col md:flex-row justify-between items-end gap-12 border-b border-white/20 pb-12">
+                <div class="max-w-3xl">
+                    <h1 class="text-white text-[10vw] lg:text-[100px] tracking-[-0.05em] font-display uppercase leading-[0.8] mb-6">
+                        THE ARCHIVE
+                    </h1>
+                    <p class="text-white/40 font-body tracking-[0.2em] uppercase text-[10px] lg:text-[12px] font-black leading-loose">
+                        Engineering prototypes and architectural milestones.
+                    </p>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-[10px] font-black tracking-[0.5em] text-white/20 uppercase mb-2">Scroll to explore</p>
+                    <div class="flex gap-2 justify-end">
+                        <div class="w-12 h-[2px] bg-white"></div>
+                        <div class="w-4 h-[2px] bg-white/20"></div>
                     </div>
                 </div>
             </header>
+        </div>
 
-            {/* PROJECT GRID */}
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10 overflow-hidden">
+        {/* HORIZONTAL SNAP SLIDER */}
+        <div class="relative group">
+            <div class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar cursor-grab active:cursor-grabbing pb-20">
+                <div class="flex-shrink-0 w-[7%]" /> {/* Initial Padding Spacer */}
+                
                 {projects.map((project) => (
-                    <a href={project.url} target="_blank" class="group relative aspect-[4/3] lg:aspect-video bg-secondary flex items-center justify-center overflow-hidden hover:bg-white transition-all duration-700">
-                        {/* Background Reveal on Hover */}
-                        <div class="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-1000 bg-[url('/images/bg1.jpg')] bg-cover bg-center"></div>
-                        
-                        <div class="relative z-10 text-center px-12 transition-all duration-700 group-hover:scale-105">
-                            <span class="block font-display text-[10vw] lg:text-[120px] leading-none opacity-5 group-hover:opacity-5 transition-opacity mb-4 text-white group-hover:text-secondary">{project.id}</span>
+                    <div class="flex-shrink-0 w-[85vw] md:w-[60vw] lg:w-[45vw] snap-center px-4">
+                        <a href={project.url} target="_blank" class="block group/card relative aspect-[4/5] md:aspect-square bg-black border border-white/10 overflow-hidden transition-all duration-700 hover:border-white/40">
+                            {/* Pure Monochrome Aesthetic */}
+                            <div class="absolute inset-0 bg-white/5 opacity-0 group-hover/card:opacity-10 transition-opacity duration-1000"></div>
                             
-                            <div class="space-y-4 -mt-16 md:-mt-24">
-                                <p class="text-[10px] font-condensed tracking-[0.5em] text-white/30 group-hover:text-secondary/40 uppercase transition-colors">{project.category}</p>
-                                <h2 class="text-2xl lg:text-4xl font-display tracking-widest text-white group-hover:text-secondary uppercase transition-colors leading-tight">
-                                    {project.name}
-                                </h2>
-                                <div class="flex flex-wrap justify-center gap-2 pt-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
-                                    {project.stack.map(s => (
-                                        <span class="px-3 py-1 border border-secondary/20 text-secondary text-[9px] font-black uppercase tracking-widest rounded-full">{s}</span>
-                                    ))}
+                            <div class="h-full flex flex-col justify-between p-10 md:p-16 relative z-10">
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-black tracking-[0.5em] text-white/30 uppercase">{project.category}</span>
+                                    <span class="font-display text-4xl lg:text-6xl text-white/10 group-hover/card:text-white transition-colors duration-700">{project.id}</span>
+                                </div>
+
+                                <div class="space-y-8">
+                                    <h2 class="text-3xl lg:text-5xl font-display tracking-tight text-white uppercase leading-[0.95]">
+                                        {project.name}
+                                    </h2>
+                                    <p class="text-white/40 text-xs md:text-sm font-body leading-relaxed max-w-md italic opacity-0 group-hover/card:opacity-100 transition-all duration-700 translate-y-4 group-hover/card:translate-y-0">
+                                        "{project.description}"
+                                    </p>
+                                    
+                                    <div class="flex flex-wrap gap-2 pt-4">
+                                        {project.stack.map(s => (
+                                            <span class="px-4 py-1.5 bg-white text-black text-[9px] font-black uppercase tracking-widest">{s}</span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div class="pt-10">
+                                    <span class="text-[10px] font-bold tracking-[0.4em] border-b border-white pb-2 hover:text-white/60 hover:border-white/60 transition-all uppercase">Source Repository →</span>
                                 </div>
                             </div>
-                        </div>
 
-                        {/* Description Overlay - Appears on Mobile/Small or Hover */}
-                        <div class="absolute bottom-8 left-8 right-8 text-center opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-4 group-hover:translate-y-0">
-                            <p class="text-[11px] font-body text-secondary/60 leading-relaxed max-w-xs mx-auto italic">
-                                "{project.description}"
-                            </p>
-                        </div>
-                    </a>
+                            {/* Background Texture Overlay */}
+                            <div class="absolute inset-0 pointer-events-none opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+                        </a>
+                    </div>
                 ))}
+
+                <div class="flex-shrink-0 w-[7%]" /> {/* End Padding Spacer */}
             </div>
 
-            {/* BOTTOM CALL TO ACTION */}
-            <div class="mt-32 text-center">
-                <p class="text-white/20 text-[11px] font-condensed tracking-[0.5em] uppercase mb-12">Looking for something specific?</p>
-                <a href="https://github.com/vspatabuga" target="_blank" class="inline-block border border-white/20 text-white px-16 py-6 font-condensed tracking-[0.5em] hover:bg-white hover:text-secondary transition-all uppercase shadow-2xl">
-                    View Full Github Profile
-                </a>
+            {/* Custom Navigation Helper - Visual Only */}
+            <div class="absolute top-1/2 -translate-y-1/2 left-4 md:left-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                <span class="text-[10px] font-black vertical-text tracking-[1em] text-white/20 uppercase">Drag or Scroll</span>
             </div>
+        </div>
 
+        <div class="px-[7%] mt-10">
+            <div class="h-px bg-white/10 w-full relative">
+                <div class="absolute left-0 top-0 h-px bg-white w-1/4 animate-pulse"></div>
+            </div>
         </div>
     </main>
 
-    <footer class="bg-secondary text-white py-32 border-t border-white/5">
+    <footer class="bg-black text-white py-24 border-t border-white/5">
         <div class="container mx-auto px-[7%] text-center">
             <img src="/images/vsp-logo-white.png" class="h-10 mx-auto mb-12 opacity-20" />
-            <p class="text-[10px] font-condensed tracking-[0.5em] text-white/10 uppercase italic">"Architecture is the art of organizing complexity into clarity."</p>
+            <p class="text-[9px] font-black tracking-[0.6em] text-white/10 uppercase italic mb-8">System Architect • Security Protocols • Digital Sovereignty</p>
+            <a href="https://github.com/vspatabuga" target="_blank" class="text-[11px] font-black uppercase tracking-[0.4em] text-white/30 hover:text-white transition-colors border-b border-white/10 pb-2">Full Directory on GitHub</a>
         </div>
     </footer>
 </Layout>
+
+<style is:global>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .vertical-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+    }
+</style>
