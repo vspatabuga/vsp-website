@@ -1,20 +1,40 @@
 ---
+interface Props {
+    solidTheme?: boolean;
+}
+const { solidTheme = false } = Astro.props;
+
+const scrollAttributes = solidTheme ? {} : {
+    'x-data': "{ scrolled: false, open: false }",
+    'x-init': "scrolled = (window.pageYOffset > 50)",
+    '@scroll.window': "scrolled = (window.pageYOffset > 50)",
+    ':class': "scrolled ? 'bg-black/90 backdrop-blur-md h-[60px]' : 'bg-black/40 backdrop-blur-sm h-[65px]'"
+};
+
+const fixedAttributes = solidTheme ? {
+    'x-data': "{ open: false }",
+    'class': "fixed top-0 left-0 w-full z-[1000] flex justify-between items-center px-0 transition-all duration-500 border-b border-white/10 bg-black h-[60px]"
+} : {
+    'class': "fixed top-0 left-0 w-full z-[1000] flex justify-between items-center px-0 transition-all duration-500 border-b border-white/10"
+};
 ---
-<nav 
-    x-data="{ scrolled: false, open: false }" 
-    x-init="scrolled = (window.pageYOffset > 50)"
-    @scroll.window="scrolled = (window.pageYOffset > 50)"
-    :class="scrolled ? 'bg-black/90 backdrop-blur-md h-[60px]' : 'bg-black/40 backdrop-blur-sm h-[65px]'"
-    class="fixed top-0 left-0 w-full z-[1000] flex justify-between items-center px-0 transition-all duration-500 border-b border-white/10"
->
-    <button @click="open = !open" class="hidden max-[1024px]:block text-[25px] text-white cursor-pointer float-right mr-6 leading-[60px] order-2 outline-none"><i class="fas fa-bars"></i></button>
-    <a href="/" class="h-full flex items-center px-10 order-1"><img src="/images/vsp-logo-white.png" alt="VSP Logo" class="h-[40px] w-auto hover:scale-105 transition-transform duration-300" /></a>
+
+<nav {...scrollAttributes} {...fixedAttributes}>
+    <button @click="open = !open" aria-label="Toggle Menu" class="lg:hidden text-white cursor-pointer px-6 flex items-center h-full order-2 outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-300">
+            <!-- Hamburger Lines -->
+            <path :class="open ? 'hidden' : 'block'" d="M3 12h18M3 6h18M3 18h18" />
+            <!-- Close X Line -->
+            <path :class="open ? 'block' : 'hidden'" d="M18 6L6 18M6 6l12 12" />
+        </svg>
+    </button>
+    <a href="/" class="h-full flex items-center px-8 lg:px-10 order-1"><img src="/images/vsp-logo-white.png" alt="VSP Logo" class="h-[35px] lg:h-[40px] w-auto hover:scale-105 transition-transform duration-300" /></a>
     
-    <ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-10 items-center order-3 max-[1024px]:fixed max-[1024px]:w-full max-[1024px]:h-screen max-[1024px]:bg-black max-[1024px]:top-[60px] max-[1024px]:flex-col max-[1024px]:justify-center max-[1024px]:transition-all max-[1024px]:duration-500">
-        <li class="mx-[15px] max-[1024px]:my-6"><a href="/about" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">ABOUT</a></li>
-        <li class="mx-[15px] max-[1024px]:my-6"><a href="/blog" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">BLOG</a></li>
-        <li class="mx-[15px] max-[1024px]:my-6"><a href="/project" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">PROJECT</a></li>
-        <li class="mx-[15px] max-[1024px]:my-6"><a href="/journey" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">JOURNEY</a></li>
-        <li class="ml-[25px] max-[1024px]:ml-0 max-[1024px]:mt-10"><a href="/contact" class="border border-white/30 text-white text-[12px] font-condensed tracking-[0.3em] px-8 py-2 hover:bg-white hover:text-black transition-all">CONTACT</a></li>
+    <ul :class="open ? 'left-0' : 'left-[-100%]'" class="flex float-right mr-10 items-center order-3 max-lg:fixed max-lg:w-full max-lg:h-screen max-lg:bg-black max-lg:top-[60px] max-lg:flex-col max-lg:justify-center max-lg:transition-all max-lg:duration-500">
+        <li class="mx-[15px] max-lg:my-6"><a href="/about" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">ABOUT</a></li>
+        <li class="mx-[15px] max-lg:my-6"><a href="/blog" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">BLOG</a></li>
+        <li class="mx-[15px] max-lg:my-6"><a href="/project" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">PROJECT</a></li>
+        <li class="mx-[15px] max-lg:my-6"><a href="/journey" class="text-white/70 text-[13px] font-condensed tracking-[0.3em] uppercase hover:text-white transition-all">JOURNEY</a></li>
+        <li class="ml-[25px] max-lg:ml-0 max-lg:mt-10"><a href="/contact" class="border border-white/30 text-white text-[12px] font-condensed tracking-[0.3em] px-8 py-2 hover:bg-white hover:text-black transition-all">CONTACT</a></li>
     </ul>	
 </nav>

@@ -4,24 +4,70 @@ import { ClientRouter } from 'astro:transitions';
 
 interface Props {
 	title: string;
+	description?: string;
+	image?: string;
+	article?: boolean;
 }
 
-const { title } = Astro.props;
+const { 
+	title, 
+	description = "VS PATABUGA • Systems Architect & Zero-Trust Cloud Engineer. Specializing in decentralized networks, scalable AI infrastructure, and sovereign computing.", 
+	image = "/images/vsp-logo-white.png",
+	article = false 
+} = Astro.props;
+
+// Construct Canonical URL from current Astro request
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		
+		<!-- PRIMARY META -->
 		<title>{title}</title>
-        <script src="https://kit.fontawesome.com/a076d05399.js" is:inline></script>
-        <script is:inline defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- CANONICAL URL -->
+		<link rel="canonical" href={canonicalURL} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		
+		<!-- OPEN GRAPH / FACEBOOK / LINKEDIN -->
+		<meta property="og:type" content={article ? 'article' : 'website'} />
+		<meta property="og:url" content={Astro.url} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, Astro.site || Astro.url)} />
+
+		<!-- TWITTER CARD -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={Astro.url} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, Astro.site || Astro.url)} />
+
         <ClientRouter />
 	</head>
 	<body>
 		<slot />
+		<script is:inline>
+			document.addEventListener('astro:page-load', () => {
+				const observer = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('active');
+							observer.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+				
+				document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+			});
+		</script>
 	</body>
 </html>

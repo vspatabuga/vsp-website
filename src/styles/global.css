@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   /* Colors - Optimized for UX Comfort */
@@ -48,28 +49,57 @@ body {
 .bg-parallax {
   background-image: url('/images/bg1.jpg');
   background-attachment: fixed;
-  background-position: center;
+  background-position: right center;
   background-repeat: no-repeat;
   background-size: cover;
 }
-
-/* Typography Refinement */
-.font-display { font-family: var(--font-display); }
-.font-body { font-family: var(--font-body); }
-.font-condensed { font-family: var(--font-condensed); }
+@media (min-width: 1024px) {
+  .bg-parallax {
+    background-position: center;
+  }
+}
 
 /* Scroll Reveal Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 .reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Global Utilities */
-.marginutama { margin-right: 7%; margin-left: 7%; padding-left: 15px; padding-right: 15px; }
-.paddingutama { padding-left: 15px; padding-right: 15px; }
+
+
+/* Marquee Animations */
+@keyframes marquee-fast {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.animate-marquee-fast {
+    display: flex;
+    width: max-content;
+    animation: marquee-fast 30s linear infinite;
+}
+.animate-marquee-fast:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-slow {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.animate-marquee-slow {
+    display: flex;
+    width: max-content;
+    animation: marquee-slow 60s linear infinite;
+}
+.animate-marquee-slow:hover {
+    animation-play-state: paused;
+}
+
+/* Utilities */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }

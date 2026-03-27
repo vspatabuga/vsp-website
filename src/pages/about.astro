@@ -1,12 +1,107 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
+
+const specializations = [
+    { 
+        title: "Sovereign Infrastructure", 
+        desc: "Multi-cloud systems managed through automated provisioning across distributed nodes.",
+        stack: ["Azure", "AWS", "GCP", "OCI", "Docker", "GitHub", "Terraform", "Astro"]
+    },
+    { 
+        title: "Zero-Trust Networking", 
+        desc: "Identity-aware, perimeter-less access models ensuring authenticated and authorized connectivity.",
+        stack: ["Cloudflare", "Tailscale", "WireGuard", "HashiCorp", "Vaultwarden", "GitHub Actions"]
+    },
+    { 
+        title: "AI Governance", 
+        desc: "Private agent orchestration and automated system auditing with strict context isolation.",
+        stack: ["OpenClaw", "Ollama", "n8n", "LlamaIndex", "Arize Phoenix", "Gemini", "Claude", "OpenAI", "DeepSeek", "Qwen"]
+    }
+];
 ---
-<Layout title="ABOUT | VS PATABUGA">
-  <Navigation />
-  <main class="pt-32 px-[7%] min-h-screen bg-white">
-    <h1 class="text-6xl font-display uppercase border-b pb-8">ABOUT</h1>
-    <p class="mt-12 text-gray-400 font-body uppercase tracking-widest">The Identity - Section under construction.</p>
-    <a href="/" class="mt-20 inline-block border border-black px-8 py-3 hover:bg-black hover:text-white transition-all uppercase font-bold text-xs tracking-widest">Back to Origin</a>
-  </main>
+<Layout 
+    title="THE IDENTITY | VS PATABUGA"
+    description="Professional profile of VS Patabuga. Discover the expertise matrix across Cloud Infrastructure, Blockchain Protocols, and Advanced Cryptography."
+>
+    <Navigation solidTheme={true} />
+    <main class="min-h-screen pt-32 lg:pt-40 pb-32 bg-white text-black overflow-hidden reveal">
+        <div class="absolute inset-0 pointer-events-none select-none flex justify-center opacity-[0.03] z-0 overflow-hidden" style="top: 15vh;">
+            <span class="text-[35vw] font-display font-black leading-none text-black whitespace-nowrap">IDENTITY</span>
+        </div>
+        <div class="px-[8%] lg:px-[10%] relative z-10">
+            <header class="mb-16 lg:mb-24 flex flex-col md:flex-row justify-between items-end gap-12 border-b border-gray-200 pb-12 reveal">
+                <div class="max-w-4xl">
+                    <h1 class="text-black text-[10vw] lg:text-[100px] tracking-[-0.05em] font-display uppercase leading-[0.8] mb-6">
+                        THE IDENTITY
+                    </h1>
+                    <p class="text-gray-500 font-body tracking-[0.2em] uppercase text-[12px] lg:text-[13px] font-black leading-loose">
+                        Engineering Philosophy & Core Competencies
+                    </p>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-[12px] font-black tracking-[0.5em] text-gray-400 uppercase mb-2">Systems Architect</p>
+                    <div class="flex gap-2 justify-end">
+                        <div class="w-12 h-[2px] bg-black"></div>
+                        <div class="w-4 h-[2px] bg-black/20"></div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="grid lg:grid-cols-12 gap-12 lg:gap-24 items-start mb-16">
+                <div class="lg:col-span-12 xl:col-span-10 reveal" style="transition-delay: 100ms;">
+                    <h2 class="text-3xl lg:text-4xl font-display uppercase tracking-tight text-black mb-10 border-l-4 border-black pl-8">
+                        VSPATABUGA: <br/><span class="text-gray-400">SOVEREIGN SYSTEM & AI GOVERNANCE ARCHITECT</span>
+                    </h2>
+                    <p class="text-gray-600 font-body text-[16px] lg:text-[18px] leading-relaxed italic max-w-4xl font-light">
+                        "I am a technical systems architect dedicated to designing and deploying sovereign, perimeter-less digital environments. My work focuses on bridging distributed infrastructure with robust zero-trust security models and private intelligence orchestration."
+                    </p>
+                    <div class="mt-12 flex flex-wrap gap-8">
+                        <a href="/project" class="inline-block border-b-2 border-black pb-2 text-[12px] font-bold tracking-[0.4em] uppercase hover:text-gray-400 hover:border-gray-400 transition-colors">Review Architectural Proofs</a>
+                        <a href="/contact" class="inline-block border-b-2 border-gray-300 pb-2 text-[12px] font-bold tracking-[0.4em] uppercase hover:text-black hover:border-black transition-colors text-gray-500">Initiate Dispatch</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDITORIAL IMAGERY BREAK -->
+            <div class="w-full h-[400px] mb-24 reveal overflow-hidden shadow-2xl border border-gray-200" style="transition-delay: 150ms;">
+                <img src="/images/abstract_server.png" alt="Sovereign Data Center Architecture" class="w-full h-full object-cover grayscale hover:scale-105 transition-transform duration-[2000ms]" />
+            </div>
+
+            <section class="reveal" style="transition-delay: 200ms;">
+                <div class="flex items-center gap-6 mb-12">
+                    <span class="text-[12px] font-black tracking-[0.6em] text-gray-400 uppercase">Core Framework</span>
+                    <div class="h-px bg-gray-200 flex-1"></div>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-6 lg:gap-8 border-t border-gray-100 pt-12">
+                    {specializations.map((spec, idx) => (
+                        <div class="p-8 border border-gray-100 bg-gray-50 flex flex-col group reveal" style={`transition-delay: ${300 + idx * 100}ms;`}>
+                            <h3 class="text-[14px] font-black tracking-[0.3em] uppercase mb-4 text-black font-condensed">{spec.title}</h3>
+                            <p class="text-gray-500 text-[12px] tracking-widest leading-loose font-condensed uppercase mb-8 flex-grow">{spec.desc}</p>
+                            <div class="space-y-4 border-t border-gray-200 pt-6">
+                                <span class="text-[10px] font-bold tracking-[0.4em] text-gray-400 uppercase">Engine Matrix</span>
+                                <div class="flex flex-wrap gap-2">
+                                    {spec.stack.map(tech => {
+                                        const cleanSlug = tech.toLowerCase().replace(/[^a-z0-9]/g, '');
+                                        return (
+                                        <span class="text-[9px] font-condensed tracking-widest uppercase border border-gray-200 px-3 py-1.5 bg-white text-gray-500 hover:border-black hover:text-black transition-all flex items-center gap-2 group/tech">
+                                            <img src={`https://cdn.simpleicons.org/${cleanSlug}/888888`} onerror="this.style.display='none'" class="h-3 w-3 opacity-70 group-hover/tech:opacity-100 dark:invert transition-opacity" loading="lazy" />
+                                            {tech}
+                                        </span>
+                                    )})}
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="bg-black text-white py-24 border-t border-white/10">
+        <div class="container mx-auto px-[8%] lg:px-[10%] text-center">
+            <img src="/images/vsp-logo-white.png" class="h-10 mx-auto mb-12 opacity-40 reveal" />
+            <p class="text-[12px] font-black tracking-[0.6em] text-white/40 uppercase italic mb-8 reveal" style="transition-delay: 100ms;">System Architect • Security Protocols • Digital Sovereignty</p>
+            <a href="https://github.com/vspatabuga" target="_blank" class="reveal text-[13px] font-black uppercase tracking-[0.4em] text-white/60 hover:text-white transition-colors border-b border-white/30 pb-2" style="transition-delay: 200ms;">Full Directory on GitHub</a>
+        </div>
+    </footer>
 </Layout>
