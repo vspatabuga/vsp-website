@@ -40,7 +40,7 @@ vsp-website adalah portal pribadi milik Virgiawan Sagarmata Patabuga yang menyat
 ## Security & Maintenance
 * Repositori ini **tidak menyimpan** kredensial/artifak sensitif. Jangan commit file `.env`, `.log`, atau `node_modules/`.
 * Dependabot alerts dan security updates aktif melalui `.github/dependabot.yml`. Pantau tab Security untuk patch otomatis.
-* Jika menemukan kerentanan, laporkan via GitHub Issue berlabel `security` atau email ke `security@vspatabuga.com`. Tanggung jawab tim akan merespons dalam 48 jam.
+* Jika menemukan kerentanan, laporkan via GitHub Issue berlabel `security` atau email ke `sc@vspatabuga.io`. Tanggung jawab tim akan merespons dalam 48 jam.
 
 ## License & Attribution
 Copyright (c) 2026 Virgiawan Sagarmata Patabuga. All rights reserved.
